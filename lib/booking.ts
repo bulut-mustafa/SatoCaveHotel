@@ -2,7 +2,7 @@
 // Set to true to send BOOK links back to /[lang]/reserve.
 export const BOOKING_ENABLED = false
 
-export const WHATSAPP_PHONE = "905451057999"
+export const WHATSAPP_PHONE = "905465008775" // +90 546 500 87 75
 const WHATSAPP_TEXT: Record<string, string> = {
   en: "Hello! I would like to ask about room availability.",
   tr: "Merhaba! Oda müsaitliği hakkında bilgi almak istiyorum.",

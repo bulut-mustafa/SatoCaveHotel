@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MessageCircle } from "lucide-react"
 import { LangSwitch } from "@/components/lang-switch"
 import { cn } from "@/lib/utils"
 import { bookLink, whatsappHref } from "@/lib/booking"
@@ -29,23 +28,10 @@ export function StickyBookBar({ lang, dict }: { lang: string; dict: { book_short
     }
   }, [pathname])
 
-  // Booking pages: no bar, but keep a quiet WhatsApp button for questions.
-  if (onReserve) {
-    return (
-      <a
-        href={whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={dict.whatsapp}
-        className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center border border-ink bg-background text-ink transition-colors hover:bg-ink hover:text-background"
-      >
-        <MessageCircle className="h-4 w-4" strokeWidth={1.25} />
-      </a>
-    )
-  }
-
-  const visible = pastHero && !footerInView
+  const visible = pastHero && !footerInView && !onReserve
   return (
+    <>
+    <WhatsAppButton href={whatsapp} label={dict.whatsapp} raised={visible} />
     <div
       inert={!visible}
       className={cn(
@@ -62,10 +48,39 @@ export function StickyBookBar({ lang, dict }: { lang: string; dict: { book_short
           {dict.book_short}
         </Link>
         <LangSwitch lang={lang} />
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={dict.whatsapp} className="p-1 text-ink-soft hover:text-ink">
-          <MessageCircle className="h-[18px] w-[18px]" strokeWidth={1.25} />
-        </a>
       </div>
     </div>
+    </>
+  )
+}
+
+/**
+ * Floating WhatsApp contact, bottom right. A paper square with a hairline glyph; on hover it
+ * turns ink and the label slides out to the left. It lifts above the bottom bar when the bar shows.
+ */
+function WhatsAppButton({ href, label, raised }: { href: string; label: string; raised: boolean }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className={cn(
+        "group fixed right-gutter z-50 flex h-12 items-center border border-ink/50 bg-background/90 text-ink backdrop-blur-sm transition-[bottom,background-color,color,border-color] duration-500 ease-[var(--ease-out-power3)] hover:border-ink hover:bg-ink hover:text-background",
+        raised ? "bottom-[64px]" : "bottom-5",
+      )}
+    >
+      <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-500 ease-[var(--ease-out-power3)] group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]">
+        <span className="overflow-hidden whitespace-nowrap text-label uppercase">
+          <span className="pl-5 pr-1">{label}</span>
+        </span>
+      </span>
+      <span className="flex h-12 w-12 items-center justify-center">
+        <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden>
+          <path d="M3.5 20.5l1.2-4.3A8.6 8.6 0 1 1 8 19.4l-4.5 1.1z" strokeLinejoin="round" />
+          <path d="M9 8.2c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.1-.2.3 0 .6.6 1.1 1.5 2 2.7 2.6.3.1.5.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .9-.6 1.6-1.4 1.7-.7.1-1.6 0-3.1-.7-1.9-.9-3.3-2.6-3.9-3.9-.5-1-.6-2.2-.1-3z" />
+        </svg>
+      </span>
+    </a>
   )
 }
