@@ -26,10 +26,10 @@
     "tag_3": "Huzur Verici"
   },
   "about": {
-    "subtitle": "Şato Cave Hotel",
+    "subtitle": "Sato Cave Hotel",
     "title_part_1": "Göreme'nin kalbinde yer alan otantik bir mağara oteli; konforlu odaları, sıcak misafirperverliği ve unutulmaz",
     "title_part_2": "Kapadokya manzaraları sunar.",
-    "description": "Yüzyıllar boyunca Kapadokya'nın volkanik tüf kayalarına oyularak oluşan Şato Cave Hotel, otantik mağara odalarını modern konforla birleştiren özenle restore edilmiş tarihi bir yapıdır. Panoramik terasımızdan peribacalarının üzerinde süzülen sıcak hava balonlarını izleyerek güne uyanın ve geleneksel Türk kahvaltısıyla güne başlayın.",
+    "description": "Yüzyıllar boyunca Kapadokya'nın volkanik tüf kayalarına oyularak oluşan Sato Cave Hotel, otantik mağara odalarını modern konforla birleştiren özenle restore edilmiş tarihi bir yapıdır. Panoramik terasımızdan peribacalarının üzerinde süzülen sıcak hava balonlarını izleyerek güne uyanın ve geleneksel Türk kahvaltısıyla güne başlayın.",
     "features": {
       "fairy_chimneys": "Peribacaları",
       "balloon_views": "Balon Manzarası",
@@ -68,7 +68,7 @@
     "description": "Lüks odalardan birinci sınıf olanaklara, güler yüzlü personelden otantik yemeklere; misafirlerimiz dürüst geri bildirimlerini paylaşıyor."
   },
   "footer": {
-    "description": "Göreme'nin kalbinde yer alan Şato Cave Hotel, otantik mağara odaları ve Kapadokya'nın peribacalarının panoramik manzarasını sunan, sevgiyle restore edilmiş tarihi bir mülktür.",
+    "description": "Göreme'nin kalbinde yer alan Sato Cave Hotel, otantik mağara odaları ve Kapadokya'nın peribacalarının panoramik manzarasını sunan, sevgiyle restore edilmiş tarihi bir mülktür.",
     "quick_links": "Hızlı Bağlantılar",
     "contact": "İletişim",
     "newsletter": "Bülten",
@@ -375,11 +375,11 @@
   "home": {
     "hero_label": "Göreme · Kapadokya",
     "local_time": "Göreme",
-    "intro_title": "Şato Cave Hotel",
+    "intro_title": "Sato Cave Hotel",
     "intro_sub": "Göreme'nin kalbinde bir aile mağara evi.",
     "side_note": "KAPADOKYA",
     "our_rooms": "Odalarımız",
-    "rooms_title": "Şato'da odalar, Göreme",
+    "rooms_title": "Sato'da odalar, Göreme",
     "types": {
       "cave": "Mağara oda",
       "arched": "Kemerli oda",
@@ -395,7 +395,7 @@
     "reviews_title": "Misafirlerimizden",
     "reviews_more": "Google'da okuyun",
     "collage_title": "Sessizlikle\noyulmuş bir ev.",
-    "vision_label": "Şato · Göreme",
+    "vision_label": "Sato · Göreme",
     "panels": [
       {
         "word": "Oyulmuş Sessizlik",

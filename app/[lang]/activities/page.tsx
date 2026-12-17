@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
     title: lang === 'en' ? 'Activities & Tours' : 'Aktiviteler',
     description: lang === 'en'
       ? 'Discover Cappadocia activities from Sato Cave Hotel — hot air balloon rides, horseback riding, green tours, underground cities, and more.'
-      : "Şato Cave Hotel'den Kapadokya aktivitelerini keşfedin — sıcak hava balonu turları, at binme, yeşil turlar, yeraltı şehirleri ve daha fazlası.",
+      : "Sato Cave Hotel'den Kapadokya aktivitelerini keşfedin — sıcak hava balonu turları, at binme, yeşil turlar, yeraltı şehirleri ve daha fazlası.",
     alternates: {
       canonical: `${base}/${lang}/activities`,
       languages: { en: `${base}/en/activities`, tr: `${base}/tr/activities` },

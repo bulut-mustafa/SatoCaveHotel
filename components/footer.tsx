@@ -41,7 +41,7 @@ export async function Footer({ dict, lang, contact }: { dict: any; lang: string;
     <footer id="site-footer" className="bg-background px-gutter pb-12 pt-section text-ink">
       {/* Logo + contact row */}
       <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-        <Link href={`/${lang}`} aria-label="Şato Cave Hotel" className="self-start">
+        <Link href={`/${lang}`} aria-label="Sato Cave Hotel" className="self-start">
           <BrandLogo className="h-28 w-auto" />
         </Link>
         <ul className="flex flex-wrap gap-x-7 gap-y-3 text-label uppercase">

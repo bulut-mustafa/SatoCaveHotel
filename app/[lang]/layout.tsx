@@ -38,12 +38,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: {
       default: lang === 'en'
         ? 'Sato Cave Hotel | Authentic Cave Hotel in Göreme, Cappadocia'
-        : "Şato Cave Hotel | Göreme, Kapadokya'da Otantik Mağara Oteli",
+        : "Sato Cave Hotel | Göreme, Kapadokya'da Otantik Mağara Oteli",
       template: '%s | Sato Cave Hotel',
     },
     description: lang === 'en'
       ? 'Stay in authentic cave rooms at Sato Cave Hotel in Göreme, Cappadocia. Hot air balloon views, panoramic terrace, and traditional Turkish breakfast.'
-      : "Göreme, Kapadokya'da Şato Cave Hotel'de otantik mağara odalarında kalın. Sıcak hava balonu manzaraları, panoramik teras ve geleneksel Türk kahvaltısı.",
+      : "Göreme, Kapadokya'da Sato Cave Hotel'de otantik mağara odalarında kalın. Sıcak hava balonu manzaraları, panoramik teras ve geleneksel Türk kahvaltısı.",
     openGraph: {
       type: 'website',
       siteName: 'Sato Cave Hotel',

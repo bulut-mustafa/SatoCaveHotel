@@ -53,7 +53,7 @@ export function StickyBookBar({ lang, dict }: { lang: string; dict: { book_short
         visible ? "translate-y-0 opacity-100" : "translate-y-full opacity-0",
       )}
     >
-      <span className="hidden text-[12px] tracking-[0.08em] text-ink-soft md:block">Şato Cave Hotel · {dict.location}</span>
+      <span className="hidden text-[12px] tracking-[0.08em] text-ink-soft md:block">Sato Cave Hotel · {dict.location}</span>
       <div className="ml-auto flex items-center gap-5">
         <Link
           {...bookLink(lang)}

@@ -78,17 +78,17 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
         )}
       >
         {/* Left: desktop nav / mobile burger */}
-        <nav aria-label={dict.menu} className="hidden items-center gap-7 text-[14px] font-light lg:flex">
+        <nav aria-label={dict.menu} className="hidden items-center gap-7 text-[14px] font-light leading-none lg:flex [&>*]:inline-flex [&>*]:items-center">
           <button
             type="button"
             aria-expanded={megaOpen}
             aria-controls="mega-rooms"
             onClick={() => setMegaOpen((o) => !o)}
             onMouseEnter={openMega}
-            className="inline-flex items-center gap-1.5"
+            className="gap-1.5"
           >
             <RollText>{dict.nav_rooms}</RollText>
-            <span aria-hidden className={cn("transition-transform duration-500", megaOpen && "rotate-45")}>
+            <span aria-hidden className={cn("inline-block leading-none transition-transform duration-500", megaOpen && "rotate-45")}>
               +
             </span>
           </button>
@@ -111,10 +111,10 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
         </button>
 
         {/* Center: logo */}
-        <Link href={`/${lang}`} className="flex items-center gap-3" aria-label="Şato Cave Hotel">
+        <Link href={`/${lang}`} className="flex items-center gap-3" aria-label="Sato Cave Hotel">
           <BrandLogo variant="mark" className={cn("w-auto transition-[height] duration-500", compact ? "h-7" : "h-9")} />
-          <span aria-hidden className="font-display text-[22px] leading-none tracking-[0.2em]">
-            ŞATO
+          <span aria-hidden className="whitespace-nowrap font-display text-[22px] leading-none tracking-[0.2em]">
+            SATO CAVE
           </span>
         </Link>
 

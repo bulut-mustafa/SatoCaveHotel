@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
     title: lang === 'en' ? 'Rooms & Suites' : 'Oda ve Süitlerimiz',
     description: lang === 'en'
       ? 'Explore 8 unique cave rooms and stone suites at Sato Cave Hotel in Göreme. Cave rooms, bathtub suites. Prices from $100 per night.'
-      : "Göreme'deki Şato Cave Hotel'de 8 benzersiz mağara odası ve taş süiti keşfedin. Mağara odaları, küvetli süitler. Gecelik 100$'dan başlayan fiyatlar.",
+      : "Göreme'deki Sato Cave Hotel'de 8 benzersiz mağara odası ve taş süiti keşfedin. Mağara odaları, küvetli süitler. Gecelik 100$'dan başlayan fiyatlar.",
     alternates: {
       canonical: `${base}/${lang}/rooms`,
       languages: { en: `${base}/en/rooms`, tr: `${base}/tr/rooms` },

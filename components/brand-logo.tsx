@@ -12,7 +12,7 @@ export function BrandLogo({ variant = "full", className }: { variant?: keyof typ
   return (
     <span
       role="img"
-      aria-label="Şato Cave Hotel"
+      aria-label="Sato Cave Hotel"
       className={cn("inline-block bg-current", className)}
       style={{
         aspectRatio: ratio,

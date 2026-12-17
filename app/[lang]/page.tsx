@@ -9,10 +9,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   return {
     title: lang === 'en'
       ? 'Sato Cave Hotel | Authentic Cave Hotel in Göreme, Cappadocia'
-      : "Şato Cave Hotel | Göreme, Kapadokya'da Otantik Mağara Oteli",
+      : "Sato Cave Hotel | Göreme, Kapadokya'da Otantik Mağara Oteli",
     description: lang === 'en'
       ? 'Experience authentic cave living at Sato Cave Hotel in Göreme, Cappadocia. Cave rooms from $100/night, hot air balloon views, panoramic terrace breakfast.'
-      : "Göreme, Kapadokya'da Şato Cave Hotel'de otantik mağara yaşamını deneyimleyin. Gecelik 100$'dan başlayan mağara odaları, sıcak hava balonu manzarası.",
+      : "Göreme, Kapadokya'da Sato Cave Hotel'de otantik mağara yaşamını deneyimleyin. Gecelik 100$'dan başlayan mağara odaları, sıcak hava balonu manzarası.",
     alternates: {
       canonical: `${base}/${lang}`,
       languages: { en: `${base}/en`, tr: `${base}/tr` },
