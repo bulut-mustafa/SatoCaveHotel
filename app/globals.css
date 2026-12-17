@@ -212,3 +212,9 @@ body::after {
   :is(a, button, .roll-trigger):hover .roll__line--a .roll__c { transform: translateY(-110%); }
   :is(a, button, .roll-trigger):hover .roll__line--b .roll__c { transform: translateY(0); }
 }
+
+/* Intro loader — components/intro/intro-loader.tsx. Locked scroll until <html data-intro> is set. */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--sato-bg-alt); pointer-events: none; }
+.intro.is-gl { background: transparent; }
+html[data-intro="skip"] .intro { display: none; }
+html:not([data-intro]) { overflow: hidden; }

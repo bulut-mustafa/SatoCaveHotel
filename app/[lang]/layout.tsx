@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import { Figtree, Forum } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
 import '../globals.css'
 import { StickyBookBar } from '@/components/sticky-book-bar'
 import { getDictionary } from '@/lib/dictionary'
 import type { Locale } from '@/i18n-config'
 import { SmoothScroll } from '@/components/motion/smooth-scroll'
+import { IntroLoader } from '@/components/intro/intro-loader'
+import { INTRO_HEAD_SCRIPT } from '@/components/intro/use-intro'
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600'], variable: '--font-figtree', display: 'swap' })
 const forum = Forum({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-forum', display: 'swap' })
 
@@ -69,11 +72,13 @@ export default async function RootLayout({
   const { lang } = await params
   const dict = await getDictionary(lang as Locale)
   return (
-    <html lang={lang} className={`${figtree.variable} ${forum.variable}`}>
+    <html lang={lang} className={`${figtree.variable} ${forum.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
+        <Script id="intro-gate" strategy="beforeInteractive">{INTRO_HEAD_SCRIPT}</Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Without JS, reveal text must still be readable */}
-        <noscript><style>{'[data-reveal] *{transform:none!important;opacity:1!important}'}</style></noscript>
+        <noscript><style>{'[data-reveal] *{transform:none!important;opacity:1!important}.intro{display:none!important}html{overflow:auto!important}'}</style></noscript>
+        <IntroLoader />
         <SmoothScroll />
         {children}
         <StickyBookBar lang={lang} dict={dict.footer} />
