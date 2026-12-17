@@ -42,9 +42,9 @@ export default async function HomePage({
 
   // Detail photos: a second photo from each room, mixed with house photos. shortcut: placeholders until real detail shots exist.
   const pick = (i: number, n: number) => rooms[i % rooms.length]?.images[n] ?? rooms[i % rooms.length]?.image
-  const collage = [pick(0, 2), "/images/breakfast/window-balloons.jpg", pick(2, 1), "/images/breakfast/table-top.jpg", pick(4, 3), "/images/breakfast/table-window.jpg", pick(6, 1)].filter(Boolean) as string[]
+  const collage = [pick(0, 2), "/images/breakfast/window-balloons.jpg", pick(2, 1), "/images/breakfast/table-top.jpg", pick(4, 3), "/images/terrace-breakfast.jpg", pick(6, 1)].filter(Boolean) as string[]
   // Panel photos; the first one is also the frame that opens to full screen.
-  const panels = ["https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/moon-cave/room-6-2.jpg", "https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/almond-cave-bathtub/room-8-12.jpg", "https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/black-stone-room-bathtub/room-5-4.jpg", "/images/breakfast/couple-window.jpg"].filter(Boolean) as string[]
+  const panels = ["https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/moon-cave/room-6-2.jpg", "https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/almond-cave-bathtub/room-8-12.jpg", "https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/black-stone-room-bathtub/room-5-4.jpg", "/images/breakfast/table-window.jpg"].filter(Boolean) as string[]
 
   return (
     <main>
