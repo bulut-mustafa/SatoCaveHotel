@@ -382,6 +382,28 @@
     "cta_title": "Kapadokya'yı keşfedin",
     "explore": "Keşfet",
     "reviews_title": "Misafirlerimizden",
-    "reviews_more": "Google'da okuyun"
+    "reviews_more": "Google'da okuyun",
+    "collage_title": "Sessizlikle\noyulmuş bir ev.",
+    "vision_label": "Şato · Göreme",
+    "panels": [
+      {
+        "word": "Oyulmuş Sessizlik",
+        "text": "Yumuşak volkanik tüfe oyulan odalar dış dünyayı uzakta tutar. Burada sabahlar yavaşça, serin taşın ve sakin ışığın içinde başlar."
+      },
+      {
+        "word": "Zamansız Taş",
+        "text": "Etrafınızdaki duvarlar yüzyıllardır ayakta. Onları özenle restore ettik, burada daha önce yaşayanların izlerini koruyarak."
+      },
+      {
+        "word": "Samimi Mağaralar",
+        "text": "Yalnızca birkaç oda, her birinin kendi biçimi ve karakteri var. Bizim adlarımızı bileceksiniz, biz de sizinkini."
+      },
+      {
+        "word": "Sessiz Lüks",
+        "text": "Yumuşak çarşaflar, derin küvetler, vadide balonlar yükselirken terasta uzun bir kahvaltı. Gürültü yok, ihtiyacınızdan fazlası yok."
+      }
+    ],
+    "explore_rooms": "Odaları keşfedin",
+    "curved": "Göreme'nin peri bacaları üzerinde balonlarla uyanın"
   }
 }

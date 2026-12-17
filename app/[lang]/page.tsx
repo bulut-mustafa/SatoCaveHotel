@@ -24,6 +24,9 @@ import { Header } from "@/components/header"
 import { Hero } from "@/components/home/hero"
 import { IntroBlock } from "@/components/home/intro-block"
 import { RoomsSlider } from "@/components/home/rooms-slider"
+import { Collage } from "@/components/home/collage"
+import { Vision } from "@/components/home/vision"
+import { CurvedLine } from "@/components/home/curved-line"
 import { ActivitiesCta } from "@/components/home/activities-cta"
 import { ReviewsSection } from "@/components/reviews-section"
 import { Footer } from "@/components/footer"
@@ -40,12 +43,20 @@ export default async function HomePage({
     getContact(),
   ])
 
+  // Detail photos: a second photo from each room, mixed with house photos. shortcut: placeholders until real detail shots exist.
+  const pick = (i: number, n: number) => rooms[i % rooms.length]?.images[n] ?? rooms[i % rooms.length]?.image
+  const collage = [pick(0, 2), "/images/terrace-breakfast.jpg", pick(2, 1), "/images/balloons.jpg", pick(4, 3), "/images/sato-night.jpg", pick(6, 1)].filter(Boolean) as string[]
+  const panels = [pick(4, 1), "/images/uchisar-castle.webp", pick(1, 2), "/images/cappadocia-hero-1.webp"].filter(Boolean) as string[]
+
   return (
     <main>
       <Header dict={dict.header} lang={lang} />
       <Hero dict={dict.home} />
       <IntroBlock dict={dict.home} text={dict.about.description} lang={lang} />
       <RoomsSlider rooms={rooms} dict={dict.home} lang={lang} />
+      <Collage title={dict.home.collage_title} photos={collage} />
+      <Vision label={dict.home.vision_label} panels={dict.home.panels} images={panels} cta={dict.home.explore_rooms} lang={lang} />
+      <CurvedLine text={dict.home.curved} />
       <ActivitiesCta dict={dict.home} text={dict.activities.description} lang={lang} />
       <ReviewsSection dict={dict.home} />
       <Footer dict={dict.footer} lang={lang} contact={contact} />

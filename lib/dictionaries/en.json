@@ -382,6 +382,28 @@
     "cta_title": "Explore Cappadocia",
     "explore": "Explore",
     "reviews_title": "Words from our guests",
-    "reviews_more": "Read on Google"
+    "reviews_more": "Read on Google",
+    "collage_title": "A home carved\nby stillness.",
+    "vision_label": "Şato · Göreme",
+    "panels": [
+      {
+        "word": "Carved Stillness",
+        "text": "Rooms cut into soft volcanic tuff keep the outside world at a distance. Mornings begin slowly here, in cool stone and quiet light."
+      },
+      {
+        "word": "Timeless Stone",
+        "text": "The walls around you have stood for centuries. We restored them with care, keeping the marks of the people who lived here before."
+      },
+      {
+        "word": "Intimate Caves",
+        "text": "Only a few rooms, each with its own shape and character. You will know our names, and we will know yours."
+      },
+      {
+        "word": "Quiet Luxury",
+        "text": "Soft linen, deep baths, a long breakfast on the terrace as balloons rise over the valley. Nothing loud, nothing more than you need."
+      }
+    ],
+    "explore_rooms": "Explore the rooms",
+    "curved": "Wake to balloons over the fairy chimneys of Göreme"
   }
 }
