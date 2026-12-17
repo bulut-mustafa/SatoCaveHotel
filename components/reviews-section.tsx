@@ -71,7 +71,7 @@ export async function ReviewsSection({ dict }: { dict: Dict }) {
 
   return (
     <section id="reviews" className="py-section text-ink">
-      <div className="flex items-end justify-between gap-6 px-gutter">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-gutter">
         <RevealText as="h2" className="font-display text-h2" text={dict.reviews_title} />
         {PLACE_ID && (
           <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-label uppercase">

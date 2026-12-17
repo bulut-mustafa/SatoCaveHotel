@@ -31,15 +31,15 @@ async function _getRooms(lang: Locale): Promise<FullRoom[]> {
         name: content.name,
         type: data.type,
         tagline: content.tagline,
-        description: content.description,
+        description: content.description ?? "",
         price: data.price,
         size: data.size,
         capacity: data.capacity,
         bedType: data.bedType,
-        image: data.mainImage || data.images[0] || "",
-        images: data.images,
-        amenities: content.amenities,
-        highlights: content.highlights,
+        image: data.mainImage || data.images?.[0] || "",
+        images: data.images ?? [],
+        amenities: content.amenities ?? [],
+        highlights: content.highlights ?? [],
       } satisfies FullRoom
     })
   )
