@@ -200,3 +200,15 @@ body::after {
 @media (prefers-reduced-transparency: reduce) {
   body::after { display: none; }
 }
+
+/* Rolling-letter hover — components/motion/roll-text.tsx */
+.roll { position: relative; display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.15; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.roll__line { display: block; white-space: pre; }
+.roll__line--b { position: absolute; left: 0; top: 0; }
+.roll__c { display: inline-block; transition: transform 0.39s var(--ease-inout-power3); transition-delay: calc(var(--i) * 18ms); }
+.roll__line--b .roll__c { transform: translateY(110%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button, .roll-trigger):hover .roll__c { transition-duration: 0.55s; transition-delay: calc(var(--i) * 25ms); }
+  :is(a, button, .roll-trigger):hover .roll__line--a .roll__c { transform: translateY(-110%); }
+  :is(a, button, .roll-trigger):hover .roll__line--b .roll__c { transform: translateY(0); }
+}

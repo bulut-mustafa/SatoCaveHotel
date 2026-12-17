@@ -3,6 +3,7 @@ import { Figtree, Forum } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import '../globals.css'
 import { WhatsAppButton } from '@/components/whatsapp-button'
+import { SmoothScroll } from '@/components/motion/smooth-scroll'
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600'], variable: '--font-figtree', display: 'swap' })
 const forum = Forum({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-forum', display: 'swap' })
 
@@ -68,6 +69,9 @@ export default async function RootLayout({
     <html lang={lang} className={`${figtree.variable} ${forum.variable}`}>
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* Without JS, reveal text must still be readable */}
+        <noscript><style>{'[data-reveal] *{transform:none!important;opacity:1!important}'}</style></noscript>
+        <SmoothScroll />
         {children}
         <WhatsAppButton lang={lang}/>
         <Analytics />
