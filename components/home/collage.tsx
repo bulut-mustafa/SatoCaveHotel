@@ -15,12 +15,15 @@ const SLOTS = [
   { t: 48, l: 62, w: 19, wm: 42, ml: 6, drift: 0, ratio: "3/2" },
   { t: 63, l: 30, w: 9, wm: 30, ml: 62, drift: 0.25, ratio: "1/1" },
   { t: 73, l: 72, w: 14, wm: 40, ml: 10, drift: 0.15, ratio: "3/4" },
+  { t: 27, l: 26, w: 10, wm: 26, ml: 66, drift: 0.1, ratio: "1/1" },
+  { t: 60, l: 84, w: 11, wm: 24, ml: 8, drift: 0.1, ratio: "4/5" },
+  { t: 84, l: 20, w: 15, wm: 36, ml: 54, drift: 0.1, ratio: "3/2" },
 ]
 
 function Photo({ src, slot, index, reduce }: { src: string; slot: (typeof SLOTS)[number]; index: number; reduce: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   // Each photo fades in at a slightly different moment (fixed per slot, so SSR and client agree).
-  const start = ["start 95%", "start 85%", "start 100%", "start 90%", "start 80%", "start 95%", "start 88%"][index]
+  const start = ["start 95%", "start 85%", "start 100%", "start 90%", "start 80%", "start 95%", "start 88%", "start 92%", "start 86%", "start 94%"][index]
   const { scrollYProgress: fade } = useScroll({ target: ref, offset: [start as "start end", "start 45%"] })
   const opacity = useSpring(fade, SCRUB_SPRING)
   const pass = useScrub(ref)
@@ -47,7 +50,7 @@ function Photo({ src, slot, index, reduce }: { src: string; slot: (typeof SLOTS)
   )
 }
 
-/** Sticky title in the middle while seven detail photos drift past over it. */
+/** Sticky title in the middle while ten detail photos drift past over it. */
 export function Collage({ title, photos }: { title: string; photos: string[] }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReduceMotion()

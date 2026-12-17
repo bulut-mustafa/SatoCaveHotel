@@ -40,7 +40,7 @@ export default async function HomePage({
     getContact(),
   ])
 
-  const collage = ["/images/collage/terrace-fireplace.jpg", "/images/breakfast/window-balloons.jpg", "/images/collage/copper-basin.jpg", "/images/breakfast/table-top.jpg", "/images/collage/bath-tray.jpg", "/images/collage/water-bowl.jpg", "/images/collage/breakfast-candle.jpg"]
+  const collage = ["/images/collage/terrace-fireplace.jpg", "/images/breakfast/window-balloons.jpg", "/images/collage/copper-basin.jpg", "/images/breakfast/table-top.jpg", "/images/collage/bath-tray.jpg", "/images/collage/water-bowl.jpg", "/images/collage/breakfast-candle.jpg", "/images/collage/round-mirror.jpg", "/images/collage/breakfast-window-view.jpg", "/images/collage/breakfast-table.jpg"]
   // Panel photos; the first one is also the frame that opens to full screen.
   const panels = ["https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/moon-cave/room-6-2.jpg", "https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/almond-cave-bathtub/room-8-12.jpg", "https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms/black-stone-room-bathtub/room-5-4.jpg", "/images/breakfast/table-window.jpg"].filter(Boolean) as string[]
 
