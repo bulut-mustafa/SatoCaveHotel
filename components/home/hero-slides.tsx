@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils"
 const BLOB = "https://4iorsoaoffjfsha6.public.blob.vercel-storage.com/rooms"
 // Each slide drifts its own way (Ken Burns), so the hero never sits still.
 const SLIDES = [
-  { src: "/images/cappadocia-hero-2.jpg", from: "scale(1.12) translate(-1.5%, 1%)", to: "scale(1.02) translate(1%, -1%)" },
-  { src: `${BLOB}/arena-stone-room-bathtub/room-2-6.jpg`, from: "scale(1.02) translate(0, 0)", to: "scale(1.13) translate(-1.5%, -1%)" },
-  { src: `${BLOB}/almond-cave-bathtub/room-8-6.jpg`, from: "scale(1.1) translate(2%, 0)", to: "scale(1.03) translate(-1.5%, 0.5%)" },
-  { src: `${BLOB}/black-stone-room-bathtub/room-5-2.jpg`, from: "scale(1.03) translate(-1%, 1%)", to: "scale(1.12) translate(1.5%, -0.5%)" },
-  { src: `${BLOB}/arena-stone-room-bathtub/room-2-2.jpg`, from: "scale(1.12) translate(0, -1.5%)", to: "scale(1.02) translate(0, 1%)" },
-  { src: `${BLOB}/white-stone-room-bathtub/room-1-1.jpg`, from: "scale(1.02) translate(1%, 0)", to: "scale(1.12) translate(-1%, -1.5%)" },
+  { src: "/images/home/hero-night-exterior.jpg", from: "scale(1.12) translate(-1.5%, 1%)", to: "scale(1.02) translate(1%, -1%)" },
+  { src: "/images/home/hero-room-8.jpg", from: "scale(1.02) translate(0, 0)", to: "scale(1.13) translate(-1.5%, -1%)" },
+  { src: `${BLOB}/arena-stone-room-bathtub/room-2-6.jpg`, from: "scale(1.1) translate(2%, 0)", to: "scale(1.03) translate(-1.5%, 0.5%)" },
+  { src: "/images/home/hero-room-5-window.jpg", from: "scale(1.03) translate(-1%, 1%)", to: "scale(1.12) translate(1.5%, -0.5%)" },
+  { src: "/images/home/hero-room-5-arch.jpg", from: "scale(1.12) translate(0, -1.5%)", to: "scale(1.02) translate(0, 1%)" },
+  { src: `${BLOB}/almond-cave-bathtub/room-8-6.jpg`, from: "scale(1.02) translate(1%, 0)", to: "scale(1.12) translate(-1%, -1.5%)" },
 ]
 const HOLD_MS = 5500 // time per slide; the crossfade (1.6s) and drift (HOLD + fade) overlap it
 
