@@ -75,7 +75,7 @@ export function CardPhotos({ images, href, sizes, priority, labels }: { images: 
               <ArrowRight className="h-4 w-4" strokeWidth={1.25} />
             </button>
           </div>
-          <div className="pointer-events-none absolute bottom-3 left-3 flex gap-1.5" aria-hidden>
+          <div className="pointer-events-none absolute bottom-3 left-3 flex gap-1.5 transition-opacity duration-300 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/photos:opacity-100" aria-hidden>
             {images.map((_, k) => (
               <span key={k} className={cn("h-px w-5 bg-on-photo/45 transition-colors duration-500", k === i && "bg-on-photo")} />
             ))}
