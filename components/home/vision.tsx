@@ -54,7 +54,7 @@ export function Vision({ label, panels, images, cta, lang }: Props) {
       <section ref={ref} className="bg-ink text-on-photo">
         {panels.map((p, i) => (
           <div key={i} className="relative px-gutter py-section">
-            <Image src={images[i] ?? images[0] ?? "/images/sato-night.jpg"} alt="" fill sizes="100vw" className="object-cover opacity-40" />
+            <Image src={images[i] ?? images[0] ?? "/images/home/terrace-wine.jpg"} alt="" fill sizes="100vw" className="object-cover opacity-40" />
             <div className="relative">
               <h3 className="font-display text-h1">{p.word}</h3>
               <p className="mt-6 max-w-[48ch] text-body-lg font-light">{p.text}</p>
