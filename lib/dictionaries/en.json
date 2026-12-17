@@ -91,7 +91,7 @@
     "description": "Eight cave and stone rooms carved into the rock of Göreme, each with its own shape, light and quiet.",
     "from": "From",
     "night": "night",
-    "book": "Book this room",
+    "book": "Ask about this room",
     "all_rooms": "All rooms",
     "size": "Size",
     "bed": "Bed",
@@ -346,7 +346,8 @@
     },
     "details_button": "Details",
     "book_activity": "Request Booking",
-    "close": "Close"
+    "close": "Close",
+    "ask": "Ask us on WhatsApp"
   },
   "reserve": {
     "page_title": "Reserve a Room",

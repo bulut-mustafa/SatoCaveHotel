@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       canonical: `${base}/${lang}/rooms/${id}`,
       languages: { en: `${base}/en/rooms/${id}`, tr: `${base}/tr/rooms/${id}` },
     },
-    openGraph: { url: `${base}/${lang}/rooms/${id}`, images: room.image ? [room.image] : undefined },
+    openGraph: { type: "website", title: room.name, url: `${base}/${lang}/rooms/${id}`, images: room.image ? [room.image] : undefined },
   }
 }
 
@@ -38,7 +38,7 @@ export default async function RoomPage({ params }: Params) {
   if (!room) notFound()
 
   const t = dict.rooms_page
-  const gallery = room.images.filter((src) => src && src !== room.image)
+  const gallery = [...new Set(room.images)].filter((src) => src && src !== room.image)
   const specs = [
     [t.size, room.size],
     [t.bed, room.bedType],
@@ -66,7 +66,7 @@ export default async function RoomPage({ params }: Params) {
       </section>
 
       <div className="relative mx-gutter mt-12 aspect-[4/5] overflow-hidden bg-bg-alt md:aspect-[21/9]">
-        <Image src={room.image} alt={room.name} fill priority sizes="94vw" className="object-cover" />
+        {room.image && <Image src={room.image} alt={room.name} fill priority sizes="94vw" className="object-cover" />}
       </div>
 
       <section className="grid gap-12 px-gutter py-section text-ink md:grid-cols-[5fr_6fr] md:gap-[6vw]">

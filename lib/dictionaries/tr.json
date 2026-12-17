@@ -91,7 +91,7 @@
     "description": "Göreme'nin kayasına oyulmuş sekiz mağara ve taş oda; her birinin kendi biçimi, ışığı ve sessizliği var.",
     "from": "Başlangıç",
     "night": "gece",
-    "book": "Bu odayı ayırt",
+    "book": "Müsaitlik sor",
     "all_rooms": "Tüm odalar",
     "size": "Boyut",
     "bed": "Yatak",
@@ -346,7 +346,8 @@
     },
     "details_button": "Detaylar",
     "book_activity": "Rezervasyon İste",
-    "close": "Kapat"
+    "close": "Kapat",
+    "ask": "WhatsApp'tan sorun"
   },
   "reserve": {
     "page_title": "Oda Rezervasyonu",

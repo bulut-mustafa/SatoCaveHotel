@@ -19,14 +19,14 @@ export function RoomCard({ room, dict, lang, priority = false, sizes }: { room: 
     <article className="text-ink">
       <Link href={href} className="group block overflow-hidden" tabIndex={-1} aria-hidden>
         <div className="relative aspect-[3/2] bg-bg-alt">
-          <Image
+          {room.image && <Image
             src={room.image}
             alt=""
             fill
             sizes={sizes}
             priority={priority}
             className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
-          />
+          />}
         </div>
       </Link>
       <p className="mt-5 text-label uppercase text-ink-soft">{dict.types[room.type]}</p>
