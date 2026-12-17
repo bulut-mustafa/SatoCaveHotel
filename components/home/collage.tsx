@@ -8,15 +8,15 @@ import { useReduceMotion, useScrub } from "@/components/motion/hooks"
 
 // Our own loose two-side layout: top % of the tall grid, left %, width (desktop vw / mobile vw), drift (vh).
 const SLOTS = [
-  { t: 6, l: 5, w: 18, wm: 44, ml: 4, drift: 0, ratio: "4/5" },
-  { t: 14, l: 70, w: 12, wm: 34, ml: 60, drift: 0.15, ratio: "1/1" },
-  { t: 27, l: 41, w: 8, wm: 26, ml: 8, drift: 0.25, ratio: "3/4" },
-  { t: 38, l: 11, w: 13, wm: 36, ml: 56, drift: 0.15, ratio: "4/5" },
+  { t: 6, l: 5, w: 18, wm: 44, ml: 4, drift: 0, ratio: "5/4" },
+  { t: 14, l: 70, w: 13, wm: 36, ml: 60, drift: 0.15, ratio: "4/3" },
+  { t: 27, l: 41, w: 11, wm: 32, ml: 8, drift: 0.25, ratio: "4/3" },
+  { t: 38, l: 11, w: 14, wm: 38, ml: 56, drift: 0.15, ratio: "5/4" },
   { t: 48, l: 62, w: 19, wm: 42, ml: 6, drift: 0, ratio: "3/2" },
-  { t: 63, l: 30, w: 9, wm: 30, ml: 62, drift: 0.25, ratio: "1/1" },
-  { t: 73, l: 72, w: 14, wm: 40, ml: 10, drift: 0.15, ratio: "3/4" },
-  { t: 27, l: 26, w: 10, wm: 26, ml: 66, drift: 0.1, ratio: "1/1" },
-  { t: 60, l: 84, w: 11, wm: 24, ml: 8, drift: 0.1, ratio: "4/5" },
+  { t: 63, l: 30, w: 12, wm: 32, ml: 62, drift: 0.25, ratio: "4/3" },
+  { t: 73, l: 72, w: 15, wm: 40, ml: 10, drift: 0.15, ratio: "4/3" },
+  { t: 27, l: 24, w: 12, wm: 30, ml: 64, drift: 0.1, ratio: "4/3" },
+  { t: 60, l: 84, w: 12, wm: 30, ml: 8, drift: 0.1, ratio: "5/4" },
   { t: 84, l: 20, w: 15, wm: 36, ml: 54, drift: 0.1, ratio: "3/2" },
 ]
 
