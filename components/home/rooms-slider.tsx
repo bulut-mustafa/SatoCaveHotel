@@ -33,7 +33,7 @@ export function RoomsSlider({ title, note, rooms, dict, lang, priority = false }
       <RevealText as="h2" className={note ? "font-display text-h2" : "mb-12 font-display text-h2"} text={title} />
       {note && <p className="mb-12 mt-4 max-w-[46ch] text-body-lg font-light text-ink-soft">{note}</p>}
 
-      <Carousel setApi={setApi} opts={{ align: "start" }}>
+      <Carousel setApi={setApi} opts={{ align: "start", watchDrag: (_, evt) => !(evt.target as Element | null)?.closest?.("[data-photos]") }}>
         <CarouselContent className="-ml-5">
           {rooms.map((room, i) => (
             <CarouselItem key={room.id} className="pl-5 md:basis-1/2">

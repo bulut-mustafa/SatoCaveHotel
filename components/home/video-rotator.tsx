@@ -5,14 +5,18 @@ import { cn } from "@/lib/utils"
 
 export type Clip = { src: string; poster: string }
 
+const FADE_S = 1.2 // crossfade length; the next clip starts this long before the current one ends
+
 /**
- * Plays each clip once, then crossfades to the next, in a loop. Loads only near the viewport and
- * pauses off screen. Reduced motion: first poster only.
+ * Plays the clips in turn with a crossfade. The next clip is loaded ahead and starts playing
+ * before the current one ends, and the fade begins only once it really plays, so nothing freezes.
+ * Loads near the viewport, pauses off screen. Reduced motion: first poster only.
  */
 export function VideoRotator({ clips }: { clips: Clip[] }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([])
   const [active, setActive] = useState(0)
   const [on, setOn] = useState(false) // in view and motion allowed
+  const switching = useRef(false)
 
   useEffect(() => {
     const box = refs.current[0]?.parentElement
@@ -22,24 +26,47 @@ export function VideoRotator({ clips }: { clips: Clip[] }) {
     return () => io.disconnect()
   }, [])
 
+  // Play the active clip while in view; load the next one ahead so it is ready to decode.
   useEffect(() => {
-    refs.current.forEach((v, i) => {
-      if (!v) return
-      if (i === active && on) {
-        if (!v.src) v.src = clips[i].src
-        v.play().catch(() => {})
-      } else {
-        v.pause()
-        if (i !== active) v.currentTime = 0
-      }
-    })
-    // warm up the next clip so the crossfade has frames
+    const v = refs.current[active]
+    if (!v) return
+    if (!on) {
+      v.pause()
+      return
+    }
+    if (!v.getAttribute("src")) v.src = clips[active].src
+    v.play().catch(() => {})
     const next = refs.current[(active + 1) % clips.length]
-    if (on && next && !next.src) {
+    if (next && next !== v && !next.getAttribute("src")) {
       next.preload = "auto"
       next.src = clips[(active + 1) % clips.length].src
     }
   }, [active, on, clips])
+
+  const handOver = (from: number) => {
+    if (switching.current || clips.length < 2) return
+    switching.current = true
+    const to = (from + 1) % clips.length
+    const next = refs.current[to]
+    const prev = refs.current[from]
+    if (!next) return
+    if (!next.getAttribute("src")) next.src = clips[to].src
+    next.currentTime = 0
+    const go = () => {
+      setActive(to)
+      // reset the old clip only when it is fully hidden
+      setTimeout(() => {
+        prev?.pause()
+        if (prev) prev.currentTime = 0
+        switching.current = false
+      }, FADE_S * 1000 + 100)
+    }
+    next.addEventListener("playing", go, { once: true })
+    next.play().catch(() => {
+      next.removeEventListener("playing", go)
+      go()
+    })
+  }
 
   return (
     <>
@@ -54,10 +81,15 @@ export function VideoRotator({ clips }: { clips: Clip[] }) {
           playsInline
           preload="none"
           aria-hidden
-          onEnded={() => setActive((a) => (a + 1) % clips.length)}
+          onTimeUpdate={(e) => {
+            const v = e.currentTarget
+            if (i === active && v.duration && v.duration - v.currentTime < FADE_S) handOver(i)
+          }}
+          onEnded={() => i === active && handOver(i)}
+          style={{ transitionDuration: `${FADE_S}s` }}
           className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-[var(--ease-inout-power3)]",
-            i === active ? "opacity-100" : "opacity-0",
+            "absolute inset-0 h-full w-full object-cover transition-opacity ease-[var(--ease-inout-power3)]",
+            i === active ? "z-[1] opacity-100" : "z-0 opacity-0",
           )}
         />
       ))}

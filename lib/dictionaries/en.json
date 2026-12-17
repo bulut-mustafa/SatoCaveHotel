@@ -418,6 +418,8 @@
     "curved": "Wake to balloons over the fairy chimneys of Göreme",
     "prev": "Previous review",
     "next": "Next review",
-    "rooms_note": "Each room is thoughtfully designed for a unique experience."
+    "rooms_note": "Each room is thoughtfully designed for a unique experience.",
+    "prev_photo": "Previous photo",
+    "next_photo": "Next photo"
   }
 }

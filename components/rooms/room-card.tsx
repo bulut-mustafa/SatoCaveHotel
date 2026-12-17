@@ -1,7 +1,7 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { RollText } from "@/components/motion/roll-text"
+import { CardPhotos } from "@/components/rooms/card-photos"
 import { bookLink } from "@/lib/booking"
 import type { Room } from "@/lib/rooms-data"
 
@@ -10,6 +10,8 @@ export type RoomCardDict = {
   guests: string
   check_availability: string
   see_more: string
+  prev_photo: string
+  next_photo: string
 }
 
 /** Photo 3:2, type, name, specs, two actions. Used by the home slider, the rooms list and "other rooms". */
@@ -17,18 +19,15 @@ export function RoomCard({ room, dict, lang, priority = false, sizes }: { room: 
   const href = `/${lang}/rooms/${room.id}`
   return (
     <article className="text-ink">
-      <Link href={href} className="group block overflow-hidden" tabIndex={-1} aria-hidden>
-        <div className="relative aspect-[3/2] bg-bg-alt">
-          {room.image && <Image
-            src={room.image}
-            alt=""
-            fill
-            sizes={sizes}
-            priority={priority}
-            className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
-          />}
-        </div>
-      </Link>
+      <div data-photos>
+        <CardPhotos
+          images={[...new Set([room.image, ...(room.images ?? [])])].filter(Boolean).slice(0, 8)}
+          href={href}
+          sizes={sizes}
+          priority={priority}
+          labels={{ prev: dict.prev_photo, next: dict.next_photo }}
+        />
+      </div>
       <p className="mt-5 text-label uppercase text-ink-soft">{dict.types[room.type]}</p>
       <h3 className="mt-2 font-display text-h3">
         <Link href={href}>{room.name}</Link>
