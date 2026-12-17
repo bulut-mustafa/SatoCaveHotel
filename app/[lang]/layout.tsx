@@ -51,14 +51,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       images: [{ url: '/images/cappadocia-hero-1.webp', width: 1920, height: 1080, alt: 'Sato Cave Hotel panoramic view' }],
     },
     twitter: { card: 'summary_large_image', images: ['/images/cappadocia-hero-1.webp'] },
-    icons: {
-      icon: [
-        { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-        { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-        { url: '/icon.svg', type: 'image/svg+xml' },
-      ],
-      apple: '/apple-icon.png',
-    },
   }
 }
 
