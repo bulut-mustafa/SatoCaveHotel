@@ -379,7 +379,7 @@
     "intro_sub": "Göreme'nin kalbinde bir aile mağara evi.",
     "side_note": "KAPADOKYA",
     "our_rooms": "Odalarımız",
-    "rooms_title": "Sato'da odalar, Göreme",
+    "rooms_title": "Sato Cave'de odalar",
     "types": {
       "cave": "Mağara oda",
       "arched": "Kemerli oda",
@@ -394,24 +394,24 @@
     "explore": "Keşfet",
     "reviews_title": "Misafirlerimizden",
     "reviews_more": "Google'da okuyun",
-    "collage_title": "Sessizlikle\noyulmuş bir ev.",
+    "collage_title": "Kayanın içinde\nbir ev.",
     "vision_label": "Sato · Göreme",
     "panels": [
       {
-        "word": "Oyulmuş Sessizlik",
-        "text": "Yumuşak volkanik tüfe oyulan odalar dış dünyayı uzakta tutar. Burada sabahlar yavaşça, mağaranın serinliğinde ve sakin ışığın içinde başlar."
+        "word": "Kayadan oyma",
+        "text": "Odalar Göreme'nin yamacına oyulmuş. Kalın tüf duvarlar yazın serin, kışın sıcak tutar."
       },
       {
-        "word": "Kadim Mağaralar",
-        "text": "Etrafınızdaki duvarlar yüzyıllardır ayakta. Onları özenle restore ettik, burada daha önce yaşayanların izlerini koruyarak."
+        "word": "Eski duvarlar",
+        "text": "Bazı nişler ve keski izleri yüzyıllık. Evi restore ederken onlara dokunmadık."
       },
       {
-        "word": "Samimi Odalar",
-        "text": "Yalnızca birkaç oda, her birinin kendi biçimi ve karakteri var. Bizim adlarımızı bileceksiniz, biz de sizinkini."
+        "word": "Sekiz oda",
+        "text": "Her oda, çevresindeki kayanın biçimini alır. Küçük bir ev; her misafirimizi adıyla tanırız."
       },
       {
-        "word": "Sessiz Lüks",
-        "text": "Yumuşak çarşaflar, derin küvetler, vadide balonlar yükselirken terasta uzun bir kahvaltı. Gürültü yok, ihtiyacınızdan fazlası yok."
+        "word": "Gün doğumunda kahvaltı",
+        "text": "Kahvaltı erken saatte, terasta; balonlar vadiden yükselirken. Çoğu sabah onları masanızdan sayabilirsiniz."
       }
     ],
     "explore_rooms": "Odaları keşfedin",

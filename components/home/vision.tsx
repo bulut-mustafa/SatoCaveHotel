@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion, useMotionTemplate, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion"
-import { LazyVideo } from "@/components/motion/lazy-video"
 import { useReduceMotion } from "@/components/motion/hooks"
 import { RollText } from "@/components/motion/roll-text"
 import { EASE, SCRUB_SPRING } from "@/lib/motion"
@@ -16,7 +15,7 @@ type Props = { label: string; panels: Panel[]; images: string[]; cta: string; la
 const GROW_END = 0.16 // share of the scroll used to grow the frame (about 1 screen of 6)
 
 /**
- * Phase A: a small 16:9 video frame opens to full screen.
+ * Phase A: a small 16:9 frame with the first photo opens to full screen; it stays for the first word.
  * Phase B: four big words; each step slides the row, swaps the photo and the paragraph.
  */
 export function Vision({ label, panels, images, cta, lang }: Props) {
@@ -70,9 +69,8 @@ export function Vision({ label, panels, images, cta, lang }: Props) {
     <section ref={ref} className="relative h-[600svh] bg-background">
       <div data-reveal className="sticky top-0 h-svh overflow-hidden [--fh:calc(var(--fw)*9/16)] [--fw:86vw] md:[--fw:32vw]">
         <motion.div className="absolute inset-0 bg-ink" style={{ clipPath: clip }}>
-          <LazyVideo src="/videos/compressed/horse.mp4" poster="/images/home/horse-poster.jpg" paused={step >= 0} />
           {images.slice(0, panels.length).map((src, i) => (
-            <div key={i} className={cn("absolute inset-0 transition-opacity duration-[600ms] ease-[var(--ease-inout-power3)]", step === i ? "opacity-100" : "opacity-0")}>
+            <div key={i} className={cn("absolute inset-0 transition-opacity duration-[600ms] ease-[var(--ease-inout-power3)]", i === active ? "opacity-100" : "opacity-0")}>
               <Image src={src} alt="" fill sizes="100vw" className="object-cover" />
             </div>
           ))}
