@@ -43,9 +43,11 @@ export function Vision({ label, panels, images, cta, lang }: Props) {
     }
     measure()
     document.fonts.ready.then(measure)
-    window.addEventListener("resize", measure)
-    return () => window.removeEventListener("resize", measure)
-  }, [])
+    // re-measure whenever a word changes size (fonts, resize, new text)
+    const ro = new ResizeObserver(measure)
+    if (rowRef.current) Array.from(rowRef.current.children).forEach((c) => ro.observe(c))
+    return () => ro.disconnect()
+  }, [panels])
 
   // Reduced motion: a plain stack, no pin.
   if (reduce) {
