@@ -10,7 +10,7 @@ import type { Room } from "@/lib/rooms-data"
 type Dict = RoomCardDict & { slide: string }
 
 /** 2 rooms per view on desktop, 1 on mobile, dot pagination. */
-export function RoomsSlider({ title, rooms, dict, lang, priority = false }: { title: string; rooms: Room[]; dict: Dict; lang: string; priority?: boolean }) {
+export function RoomsSlider({ title, note, rooms, dict, lang, priority = false }: { title: string; note?: string; rooms: Room[]; dict: Dict; lang: string; priority?: boolean }) {
   const [api, setApi] = useState<CarouselApi>()
   const [snaps, setSnaps] = useState<number[]>([])
   const [current, setCurrent] = useState(0)
@@ -30,7 +30,8 @@ export function RoomsSlider({ title, rooms, dict, lang, priority = false }: { ti
 
   return (
     <section className="bg-bg-alt px-gutter py-section text-ink">
-      <RevealText as="h2" className="mb-12 font-display text-h2" text={title} />
+      <RevealText as="h2" className={note ? "font-display text-h2" : "mb-12 font-display text-h2"} text={title} />
+      {note && <p className="mb-12 mt-4 max-w-[46ch] text-body-lg font-light text-ink-soft">{note}</p>}
 
       <Carousel setApi={setApi} opts={{ align: "start" }}>
         <CarouselContent className="-ml-5">
