@@ -58,18 +58,18 @@ export default async function ActivitiesPage({
             <section key={a.id} className="grid items-center gap-10 border-t border-line px-gutter py-16 text-ink md:grid-cols-2 md:gap-[6vw] md:py-24">
               <div className={cn("relative aspect-[4/5] overflow-hidden bg-bg-alt md:aspect-[4/3]", i % 2 === 1 && "md:order-2")}>
                 {a.video ? (
-                  <LazyVideo src={a.video} poster={a.poster ?? still} />
-                ) : (
+                  <LazyVideo src={a.video} poster={a.poster ?? still ?? ""} />
+                ) : still ? (
                   <Image src={still} alt="" fill sizes="(min-width: 768px) 47vw, 94vw" className="object-cover" />
-                )}
+                ) : null}
               </div>
               <div>
                 <p className="text-label tabular-nums text-ink-soft">{String(i + 1).padStart(2, "0")}</p>
-                <RevealText as="h2" className="mt-4 font-display text-h2" text={a.title} />
+                <RevealText as="h2" className="mt-4 font-display text-h2" text={a.title ?? ""} />
                 {a.short_text && <p className="mt-4 font-display text-h3 text-ink-soft">{a.short_text}</p>}
-                <RevealText as="p" by="line" className="mt-6 max-w-[48ch] text-body-lg font-light leading-[1.7] text-ink-soft" text={a.description} />
+                <RevealText as="p" by="line" className="mt-6 max-w-[48ch] text-body-lg font-light leading-[1.7] text-ink-soft" text={a.description ?? ""} />
                 <a
-                  href={whatsappHref(lang, a.title)}
+                  href={whatsappHref(lang, a.title ?? "")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-8 inline-block border border-ink px-[22px] py-[11px] text-label uppercase transition-colors duration-300 hover:bg-ink hover:text-background"

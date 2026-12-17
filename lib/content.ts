@@ -61,8 +61,8 @@ async function _getActivities(lang: Locale): Promise<Activity[]> {
   const a = dict.activities
 
   return [
-    { id: "hot_air_balloons", ...a.hot_air_balloons, video: "/videos/compressed/hot-air-balloon.mp4", poster: a.hot_air_balloons.image_url },
-    { id: "horseback_riding", ...a.horseback_riding, video: "/videos/compressed/horse.mp4", poster: a.horseback_riding.image_url },
+    { id: "hot_air_balloons", ...a.hot_air_balloons, video: "/videos/compressed/hot-air-balloon.mp4", poster: "/images/home/hot-air-balloon-poster.jpg" },
+    { id: "horseback_riding", ...a.horseback_riding, video: "/videos/compressed/horse.mp4", poster: "/images/home/horse-poster.jpg" },
     { id: "green_tour", ...a.green_tour, localImage: "/images/greentour-ihlara.webp" },
     { id: "red_tour", ...a.red_tour, video: "/videos/compressed/uchisar-castle.mp4", poster: "/images/uchisar-castle.webp", localImage: "/images/uchisar-castle.webp" },
     { id: "underground_cities", ...a.underground_cities, localImage: "/images/greentour-derinkuyu.webp" },

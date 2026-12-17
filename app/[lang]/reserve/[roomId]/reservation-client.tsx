@@ -58,17 +58,17 @@ function RoomGallery({ images, mainImage, name }: { images: string[]; mainImage:
           <>
             <button
               onClick={() => setIdx(i => (i - 1 + all.length) % all.length)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow transition-all"
+              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 border border-line bg-background/85 text-ink hover:bg-background transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={() => setIdx(i => (i + 1) % all.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow transition-all"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 border border-line bg-background/85 text-ink hover:bg-background transition-colors"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
-            <div className="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
+            <div className="absolute bottom-3 right-3 bg-ink/70 text-on-photo text-label tabular-nums px-2 py-1">
               {idx + 1} / {all.length}
             </div>
           </>
@@ -167,7 +167,7 @@ export function ReservationClient({ room, availability, initialFrom, initialTo, 
         {/* Left: Room details */}
         <div className="space-y-7">
           <div>
-            <h1 className="font-serif text-3xl md:text-4xl font-normal mb-2">{room.name}</h1>
+            <h1 className="font-display text-3xl md:text-4xl font-normal mb-2">{room.name}</h1>
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5"><Maximize2 className="h-3.5 w-3.5" />{room.size}</span>
               <span className="flex items-center gap-1.5"><Bed className="h-3.5 w-3.5" />{room.bedType}</span>
@@ -200,7 +200,7 @@ export function ReservationClient({ room, availability, initialFrom, initialTo, 
               <h3 className="font-semibold mb-3">Amenities</h3>
               <div className="flex flex-wrap gap-2">
                 {room.amenities.map((a, i) => (
-                  <span key={i} className="text-sm bg-muted px-3 py-1.5 rounded-full">{a}</span>
+                  <span key={i} className="text-sm border border-line px-3 py-1.5">{a}</span>
                 ))}
               </div>
             </div>
@@ -209,10 +209,10 @@ export function ReservationClient({ room, availability, initialFrom, initialTo, 
 
         {/* Right: Booking panel (sticky) */}
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="border rounded-2xl p-6 shadow-sm space-y-5">
+          <div className="border border-line p-6 space-y-5">
             {state === "success" ? (
               <div className="flex flex-col items-center text-center gap-4 py-10">
-                <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
+                <div className="h-14 w-14 rounded-full bg-bg-alt flex items-center justify-center">
                   <CheckCircle className="h-7 w-7 text-green-600" />
                 </div>
                 <div>

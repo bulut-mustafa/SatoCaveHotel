@@ -91,17 +91,17 @@ function RoomGallery({ images, mainImage, name }: { images: string[]; mainImage:
           <>
             <button
               onClick={() => setIdx(i => (i - 1 + all.length) % all.length)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow transition-all"
+              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 border border-line bg-background/85 text-ink hover:bg-background transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={() => setIdx(i => (i + 1) % all.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow transition-all"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 border border-line bg-background/85 text-ink hover:bg-background transition-colors"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
-            <div className="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
+            <div className="absolute bottom-3 right-3 bg-ink/70 text-on-photo text-label tabular-nums px-2 py-1">
               {idx + 1} / {all.length}
             </div>
           </>
@@ -193,7 +193,7 @@ function BookingPanel({
   if (state === "success") {
     return (
       <div className="flex flex-col items-center text-center gap-4 py-10">
-        <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
+        <div className="h-14 w-14 rounded-full bg-bg-alt flex items-center justify-center">
           <CheckCircle className="h-7 w-7 text-green-600" />
         </div>
         <div>
@@ -286,7 +286,7 @@ function RoomCard({
 }) {
   return (
     <div
-      className="flex rounded-xl border bg-card overflow-hidden cursor-pointer hover:shadow-lg transition-all duration-300 group"
+      className="flex border border-line bg-background overflow-hidden cursor-pointer hover:border-ink/40 transition-colors duration-300 group"
       onClick={onClick}
     >
       {/* Fixed-width side image that stretches to match card height */}
@@ -334,7 +334,7 @@ function RoomCard({
 
         <div className="flex flex-wrap gap-1.5 mt-3">
           {room.amenities.slice(0, 4).map(a => (
-            <span key={a} className="text-xs bg-muted px-2.5 py-1 rounded-full">{a}</span>
+            <span key={a} className="text-xs border border-line px-2.5 py-1">{a}</span>
           ))}
           {room.amenities.length > 4 && (
             <span className="text-xs text-muted-foreground">+{room.amenities.length - 4} more</span>
@@ -472,16 +472,16 @@ export function ReserveSearchClient({
       <div className="min-h-screen bg-background">
         {/* Hero */}
         <section className="pt-32 pb-10 px-4 text-center">
-          <h1 className="font-serif text-4xl md:text-5xl text-foreground font-normal mb-3">
+          <h1 className="font-display text-4xl md:text-5xl text-foreground font-normal mb-3">
             {r.page_title}
           </h1>
           <p className="text-muted-foreground max-w-sm mx-auto">{r.select_room}</p>
         </section>
 
         {/* Search bar */}
-        <div className="sticky top-16 z-30 bg-background/95 backdrop-blur-sm border-b shadow-sm">
+        <div className="sticky top-[54px] z-30 bg-background/95 backdrop-blur-sm border-b border-line">
           <div className="max-w-4xl mx-auto px-4 py-3">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-card border rounded-2xl p-2 shadow-sm">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-background border border-line p-2">
 
               {/* Date picker */}
               <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
@@ -507,7 +507,7 @@ export function ReserveSearchClient({
                           setSearchStatus("idle")
                           setAvailabilityMap({})
                         }}
-                        className="p-1 rounded-full hover:bg-muted-foreground/20 transition-colors shrink-0"
+                        className="p-1 hover:bg-muted-foreground/20 transition-colors shrink-0"
                       >
                         <X className="h-3 w-3 text-muted-foreground" />
                       </button>
@@ -540,13 +540,13 @@ export function ReserveSearchClient({
                 </div>
                 <button
                   onClick={() => setGuests(g => Math.max(1, g - 1))}
-                  className="h-7 w-7 rounded-full border flex items-center justify-center hover:bg-muted transition-colors"
+                  className="h-7 w-7 border border-line flex items-center justify-center hover:bg-muted transition-colors"
                 >
                   <Minus className="h-3 w-3" />
                 </button>
                 <button
                   onClick={() => setGuests(g => g + 1)}
-                  className="h-7 w-7 rounded-full border flex items-center justify-center hover:bg-muted transition-colors"
+                  className="h-7 w-7 border border-line flex items-center justify-center hover:bg-muted transition-colors"
                 >
                   <Plus className="h-3 w-3" />
                 </button>
@@ -640,7 +640,7 @@ export function ReserveSearchClient({
               <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-3">
                 <button
                   onClick={closeOverlay}
-                  className="p-2 rounded-full hover:bg-muted transition-colors"
+                  className="p-2 hover:bg-muted transition-colors"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -665,7 +665,7 @@ export function ReserveSearchClient({
                 {/* Left: room details */}
                 <div className="space-y-6">
                   <div>
-                    <h1 className="font-serif text-2xl sm:text-3xl font-normal mb-2">{selectedRoom.name}</h1>
+                    <h1 className="font-display text-2xl sm:text-3xl font-normal mb-2">{selectedRoom.name}</h1>
                     <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                       <span className="flex items-center gap-1.5"><Maximize2 className="h-3.5 w-3.5" />{selectedRoom.size}</span>
                       <span className="flex items-center gap-1.5"><Bed className="h-3.5 w-3.5" />{selectedRoom.bedType}</span>
@@ -700,7 +700,7 @@ export function ReserveSearchClient({
                       <h3 className="font-semibold mb-3">Amenities</h3>
                       <div className="flex flex-wrap gap-2">
                         {selectedRoom.amenities.map((a, i) => (
-                          <span key={i} className="text-sm bg-muted px-3 py-1.5 rounded-full">{a}</span>
+                          <span key={i} className="text-sm border border-line px-3 py-1.5">{a}</span>
                         ))}
                       </div>
                     </div>
@@ -709,7 +709,7 @@ export function ReserveSearchClient({
 
                 {/* Right: booking panel (sticky on desktop) */}
                 <div className="lg:sticky lg:top-20 lg:self-start">
-                  <div className="border rounded-2xl p-5 shadow-sm">
+                  <div className="border border-line p-5">
                     {overlayLoading ? (
                       <div className="flex flex-col items-center gap-3 py-10">
                         <span className="h-6 w-6 rounded-full border-2 border-muted-foreground border-t-transparent animate-spin" />
