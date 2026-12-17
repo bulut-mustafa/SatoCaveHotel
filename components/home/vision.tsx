@@ -92,7 +92,7 @@ export function Vision({ label, panels, images, cta, lang }: Props) {
             transition={{ duration: 0.8, ease: EASE.outExpo }}
           >
             {panels.map((p, i) => (
-              <h3 key={i} className="shrink-0 overflow-hidden font-display text-[clamp(3rem,10vw,11rem)] leading-[1.08]">
+              <h3 key={i} className="shrink-0 overflow-hidden font-display text-[clamp(2.25rem,7.5vw,8.5rem)] leading-[1.08]">
                 <motion.span
                   className="block"
                   initial={{ y: "100%" }}
