@@ -8,7 +8,11 @@
     "nav_reviews": "Reviews",
     "nav_location": "Location",
     "nav_activities": "Activities",
-    "book_now": "Book Now"
+    "book_now": "Book Now",
+    "nav_contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "all_rooms": "All rooms"
   },
   "hero": {
     "location": "Goreme, Cappadocia",
@@ -71,7 +75,15 @@
     "newsletter_desc": "Subscribe for exclusive offers and hotel updates.",
     "placeholder": "Your email",
     "join": "Join",
-    "rights": "Sato Cave Hotel. All rights reserved."
+    "rights": "Sato Cave Hotel. All rights reserved.",
+    "explore": "Explore",
+    "social": "Social",
+    "closing": "In the silence of the stone",
+    "book": "Book your stay",
+    "whatsapp": "Ask on WhatsApp",
+    "tagline": "Authentic cave rooms in Göreme, Cappadocia",
+    "location": "Göreme · Cappadocia",
+    "book_short": "Book"
   },
   "rooms_page": {
     "subtitle": "Accommodations",
@@ -104,7 +116,6 @@
         "Natural cave ambiance"
       ]
     },
-
     "arena-stone-room-bathtub": {
       "name": "Arena Stone Room with Bathtub",
       "tagline": "A romantic stone retreat with warm textures and soft lighting",
@@ -129,7 +140,6 @@
         "Authentic Cappadocian design"
       ]
     },
-
     "cooper-cave": {
       "name": "Cooper Cave",
       "tagline": "A beautifully restored cave room with authentic handcrafted walls",
@@ -153,7 +163,6 @@
         "Comfortable cave living experience"
       ]
     },
-
     "olive-cave": {
       "name": "Olive Cave",
       "tagline": "A cozy and intimate cave retreat with natural charm",
@@ -177,7 +186,6 @@
         "Perfect for a peaceful stay"
       ]
     },
-
     "black-stone-room-bathtub": {
       "name": "Black Stone Room with Bathtub",
       "tagline": "A stylish stone sanctuary reached through a private tunnel",
@@ -203,7 +211,6 @@
         "Beautiful village view"
       ]
     },
-
     "moon-cave": {
       "name": "Moon Cave",
       "tagline": "A peaceful cave hideaway with dreamy tones and unique character",
@@ -227,7 +234,6 @@
         "Authentic preserved character"
       ]
     },
-
     "amber-cave": {
       "name": "Amber Cave",
       "tagline": "A spacious cave room blending history with traditional textures",
@@ -252,7 +258,6 @@
         "Quiet reading corner"
       ]
     },
-
     "almond-cave-bathtub": {
       "name": "Almond Cave with Bathtub",
       "tagline": "A private cave retreat designed for relaxation",

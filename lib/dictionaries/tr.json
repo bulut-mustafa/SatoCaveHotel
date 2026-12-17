@@ -8,7 +8,11 @@
     "nav_reviews": "Yorumlar",
     "nav_location": "Konum",
     "nav_activities": "Aktiviteler",
-    "book_now": "Hemen Rezervasyon"
+    "book_now": "Hemen Rezervasyon",
+    "nav_contact": "İletişim",
+    "menu": "Menü",
+    "close": "Kapat",
+    "all_rooms": "Tüm odalar"
   },
   "hero": {
     "location": "Göreme, Kapadokya",
@@ -71,7 +75,15 @@
     "newsletter_desc": "Özel teklifler ve otel güncellemeleri için abone olun.",
     "placeholder": "E-posta adresiniz",
     "join": "Katıl",
-    "rights": "Sato Cave Hotel. Tüm hakları saklıdır."
+    "rights": "Sato Cave Hotel. Tüm hakları saklıdır.",
+    "explore": "Keşfet",
+    "social": "Sosyal",
+    "closing": "Taşın sessizliğinde",
+    "book": "Konaklamanızı ayırtın",
+    "whatsapp": "WhatsApp'tan sorun",
+    "tagline": "Göreme, Kapadokya'da otantik mağara odaları",
+    "location": "Göreme · Kapadokya",
+    "book_short": "Rezervasyon"
   },
   "rooms_page": {
     "subtitle": "Konaklama",
@@ -79,7 +91,6 @@
     "description": "Her biri lüks ve huzurlu bir konforun farklı bir deneyimini sunan, özenle tasarlanmış sekiz özel sığınak.",
     "view_details": "İncele"
   },
-
   "room_details": {
     "white-stone-room-bathtub": {
       "name": "White Stone Room with Bathtub",
@@ -105,7 +116,6 @@
         "Doğal mağara atmosferi"
       ]
     },
-
     "arena-stone-room-bathtub": {
       "name": "Arena Stone Room with Bathtub",
       "tagline": "Sıcak dokularla çevrili romantik bir taş oda",
@@ -130,7 +140,6 @@
         "Otantik Kapadokya tasarımı"
       ]
     },
-
     "cooper-cave": {
       "name": "Cooper Cave",
       "tagline": "El oyması tarihi duvarlarıyla özgün bir mağara oda",
@@ -154,7 +163,6 @@
         "Konforlu mağara yaşamı"
       ]
     },
-
     "olive-cave": {
       "name": "Olive Cave",
       "tagline": "Doğal ve samimi bir mağara deneyimi",
@@ -178,7 +186,6 @@
         "Keyifli bir konaklama deneyimi"
       ]
     },
-
     "black-stone-room-bathtub": {
       "name": "Black Stone Room with Bathtub",
       "tagline": "Özel bir tünelden ulaşılan şık ve romantik bir taş oda",
@@ -204,7 +211,6 @@
         "Güzel oda manzarası"
       ]
     },
-
     "moon-cave": {
       "name": "Moon Cave",
       "tagline": "Sakin ve özgün karaktere sahip bir mağara kaçamağı",
@@ -228,7 +234,6 @@
         "Korunmuş tarihi karakter"
       ]
     },
-
     "amber-cave": {
       "name": "Amber Cave",
       "tagline": "Tarihi dokunun sıcak detaylarla buluştuğu geniş bir mağara oda",
@@ -253,7 +258,6 @@
         "Sessiz okuma köşesi"
       ]
     },
-
     "almond-cave-bathtub": {
       "name": "Almond Cave with Bathtub",
       "tagline": "Rahatlama için tasarlanmış özel bir mağara sığınağı",

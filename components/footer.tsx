@@ -1,19 +1,14 @@
-"use client"
-
 import Link from "next/link"
-import Image from "next/image"
-import { MapPin, Phone, Mail, Copy, Globe } from "lucide-react"
-import { FaInstagram, FaTripadvisor } from "react-icons/fa"
-import type { ContactInfo, ContactField } from "@/types/content"
+import { Globe, Mail, MapPin, Phone } from "lucide-react"
+import type { ContactField, ContactInfo } from "@/types/content"
 import { getDefaultContact } from "@/lib/default-contact"
+import { getDictionary } from "@/lib/dictionary"
+import type { Locale } from "@/i18n-config"
+import { BrandLogo } from "@/components/brand-logo"
+import { RevealText } from "@/components/motion/reveal-text"
+import { RollText } from "@/components/motion/roll-text"
 
-interface FooterProps {
-  dict: any
-  lang: string
-  contact?: ContactInfo
-}
-
-const CONTACT_ICONS: Record<ContactField["type"], React.ElementType> = {
+const ICONS: Record<ContactField["type"], React.ElementType> = {
   address: MapPin,
   phone: Phone,
   email: Mail,
@@ -21,139 +16,119 @@ const CONTACT_ICONS: Record<ContactField["type"], React.ElementType> = {
   custom: Globe,
 }
 
-function SocialIcon({ href }: { href: string }) {
-  if (href.includes("instagram")) return <FaInstagram className="h-6 w-6" />
-  if (href.includes("tripadvisor")) return <FaTripadvisor className="h-6 w-6" />
-  return <Globe className="h-6 w-6" />
+function fieldHref(f: ContactField) {
+  if (f.type === "phone") return `tel:${f.value.replace(/\s/g, "")}`
+  if (f.type === "email") return `mailto:${f.value}`
+  return f.href
 }
 
-export function Footer({ dict, lang, contact }: FooterProps) {
+export async function Footer({ dict, lang, contact }: { dict: any; lang: string; contact?: ContactInfo }) {
+  const nav = (await getDictionary(lang as Locale)).header
   const c = contact ?? getDefaultContact()
+  const info = c.fields.filter((f) => f.type !== "social" && f.type !== "address")
+  const social = c.fields.filter((f) => f.type === "social")
+  const address = c.fields.find((f) => f.type === "address")
 
-  const contactFields = c.fields.filter((f) => f.type !== "social")
-  const socialFields = c.fields.filter((f) => f.type === "social")
+  const explore = [
+    { href: `/${lang}`, label: nav.nav_home },
+    { href: `/${lang}/rooms`, label: nav.nav_rooms },
+    { href: `/${lang}/activities`, label: nav.nav_activities },
+    { href: `/${lang}/reserve`, label: dict.book },
+  ]
 
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Logo + description */}
-          <div className="flex flex-col gap-4">
-            <Link href={`/${lang}`} className="flex flex-col">
-              <Image
-                src="/Sato-logo-transparent.png"
-                alt="Sato Cave Hotel Logo"
-                width={150}
-                height={75}
-                className="object-contain h-16 w-auto brightness-0 invert"
-                priority
-              />
-            </Link>
-            <p className="text-sm leading-relaxed text-primary-foreground/70">
-              {dict.description}
-            </p>
-          </div>
-
-          {/* Quick links */}
-          <div className="flex flex-col gap-4">
-            <h3 className="text-sm font-semibold tracking-wider uppercase">
-              {dict.quick_links}
-            </h3>
-            <div className="flex flex-col gap-2">
-              <Link href={`/${lang}`} className="text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground">
-                {dict.nav_home || "Home"}
-              </Link>
-              <Link href={`/${lang}/rooms`} className="text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground">
-                {dict.nav_rooms || "Rooms"}
-              </Link>
-              <a href={`/${lang}#reviews`} className="text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground">
-                {dict.nav_reviews || "Reviews"}
-              </a>
-            </div>
-          </div>
-
-          {/* Contact fields */}
-          <div className="flex flex-col gap-4">
-            <h3 className="text-sm font-semibold tracking-wider uppercase">
-              {dict.contact}
-            </h3>
-            <div className="flex flex-col gap-3">
-              {contactFields.map((field) => {
-                const Icon = CONTACT_ICONS[field.type]
-
-                if (field.type === "email") {
-                  return (
-                    <div key={field.id} className="group flex items-center gap-2 text-sm text-primary-foreground/70">
-                      <Mail className="h-4 w-4 shrink-0" />
-                      <a
-                        href={`mailto:${field.value}`}
-                        className="transition-transform duration-200 group-hover:translate-x-1"
-                      >
-                        {field.value}
-                      </a>
-                      <button
-                        onClick={() => navigator.clipboard.writeText(field.value)}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity"
-                      >
-                        <Copy className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  )
-                }
-
-                if (field.href) {
-                  return (
-                    <a
-                      key={field.id}
-                      href={field.type === "phone" ? `tel:${field.value.replace(/\s/g, "")}` : field.href}
-                      target={field.type === "address" ? "_blank" : undefined}
-                      rel={field.type === "address" ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground transition"
-                    >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span>{field.value}</span>
-                    </a>
-                  )
-                }
-
-                return (
-                  <div key={field.id} className="flex items-center gap-2 text-sm text-primary-foreground/70">
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span>{field.value}</span>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* Social */}
-          {socialFields.length > 0 && (
-            <div className="flex flex-col gap-4">
-              <h3 className="text-sm font-semibold tracking-wider uppercase">Social</h3>
-              <div className="flex gap-4">
-                {socialFields.map((field) => (
-                  <a
-                    key={field.id}
-                    href={field.href || field.value}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary-foreground/70 hover:text-primary-foreground transition"
-                    title={field.label}
-                  >
-                    <SocialIcon href={field.href || field.value} />
+    <footer id="site-footer" className="bg-background px-gutter pb-12 pt-section text-ink">
+      {/* Logo + contact row */}
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+        <Link href={`/${lang}`} aria-label="Şato Cave Hotel" className="self-start">
+          <BrandLogo className="h-28 w-auto" />
+        </Link>
+        <ul className="flex flex-wrap gap-x-7 gap-y-3 text-label uppercase">
+          {info.map((f) => {
+            const Icon = ICONS[f.type]
+            const href = fieldHref(f)
+            const body = (
+              <>
+                <Icon aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={1.25} />
+                <span>{f.value}</span>
+              </>
+            )
+            return (
+              <li key={f.id}>
+                {href ? (
+                  <a href={href} className="flex items-center gap-2 hover:text-ink-soft">
+                    {body}
                   </a>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="mt-12 border-t border-primary-foreground/10 pt-8">
-          <p className="text-center text-xs text-primary-foreground/50">
-            {new Date().getFullYear()} {dict.rights}
-          </p>
-        </div>
+                ) : (
+                  <span className="flex items-center gap-2">{body}</span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       </div>
+
+      {/* Address band */}
+      <div className="mt-14 border-y border-line py-10 text-center">
+        {address ? (
+          <a href={address.href} target="_blank" rel="noopener noreferrer" className="font-display text-h3 hover:text-ink-soft">
+            {address.value}
+          </a>
+        ) : (
+          <p className="font-display text-h3">{dict.location}</p>
+        )}
+        <p className="mt-3 text-sm font-light text-ink-soft">{dict.tagline}</p>
+      </div>
+
+      {/* Columns */}
+      <div className="mt-14 grid grid-cols-2 gap-10 lg:grid-cols-4">
+        <div>
+          <RevealText as="h3" by="line" className="font-display text-[1.5rem]" text={dict.explore} />
+          <ul className="mt-4 space-y-1.5 text-sm font-light">
+            {explore.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>
+                  <RollText>{l.label}</RollText>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <RevealText as="h3" by="line" className="font-display text-[1.5rem]" text={dict.contact} />
+          <ul className="mt-4 space-y-1.5 text-sm font-light">
+            {info.map((f) => (
+              <li key={f.id}>
+                <a href={fieldHref(f)}>{f.value}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {social.length > 0 && (
+          <div>
+            <RevealText as="h3" by="line" className="font-display text-[1.5rem]" text={dict.social} />
+            <ul className="mt-4 space-y-1.5 text-sm font-light">
+              {social.map((f) => (
+                <li key={f.id}>
+                  <a href={f.href || f.value} target="_blank" rel="noopener noreferrer">
+                    <RollText>{f.label}</RollText>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Closing line */}
+      <p className="mt-24 flex items-center justify-center gap-5 text-center font-display text-[clamp(1.75rem,3vw,2.75rem)]">
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
+        {dict.closing}
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
+      </p>
+      <p className="mt-6 text-center text-xs font-light text-ink-soft">
+        © {new Date().getFullYear()} {dict.rights}
+      </p>
     </footer>
   )
 }

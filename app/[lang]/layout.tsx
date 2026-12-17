@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { Figtree, Forum } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import '../globals.css'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { StickyBookBar } from '@/components/sticky-book-bar'
+import { getDictionary } from '@/lib/dictionary'
+import type { Locale } from '@/i18n-config'
 import { SmoothScroll } from '@/components/motion/smooth-scroll'
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600'], variable: '--font-figtree', display: 'swap' })
 const forum = Forum({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-forum', display: 'swap' })
@@ -65,6 +67,7 @@ export default async function RootLayout({
   params: Promise<{ lang: string }>
 }>) {
   const { lang } = await params
+  const dict = await getDictionary(lang as Locale)
   return (
     <html lang={lang} className={`${figtree.variable} ${forum.variable}`}>
       <body className="font-sans antialiased">
@@ -73,7 +76,7 @@ export default async function RootLayout({
         <noscript><style>{'[data-reveal] *{transform:none!important;opacity:1!important}'}</style></noscript>
         <SmoothScroll />
         {children}
-        <WhatsAppButton lang={lang}/>
+        <StickyBookBar lang={lang} dict={dict.footer} />
         <Analytics />
       </body>
     </html>
