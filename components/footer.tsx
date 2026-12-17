@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n-config"
 import { BrandLogo } from "@/components/brand-logo"
 import { RevealText } from "@/components/motion/reveal-text"
 import { RollText } from "@/components/motion/roll-text"
+import { bookLink } from "@/lib/booking"
 
 const ICONS: Record<ContactField["type"], React.ElementType> = {
   address: MapPin,
@@ -33,7 +34,7 @@ export async function Footer({ dict, lang, contact }: { dict: any; lang: string;
     { href: `/${lang}`, label: nav.nav_home },
     { href: `/${lang}/rooms`, label: nav.nav_rooms },
     { href: `/${lang}/activities`, label: nav.nav_activities },
-    { href: `/${lang}/reserve`, label: dict.book },
+    { ...bookLink(lang), label: dict.book },
   ]
 
   return (
@@ -85,10 +86,10 @@ export async function Footer({ dict, lang, contact }: { dict: any; lang: string;
         <div>
           <RevealText as="h3" by="line" className="font-display text-[1.5rem]" text={dict.explore} />
           <ul className="mt-4 space-y-1.5 text-sm font-light">
-            {explore.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>
-                  <RollText>{l.label}</RollText>
+            {explore.map(({ label, ...link }) => (
+              <li key={link.href}>
+                <Link {...link}>
+                  <RollText>{label}</RollText>
                 </Link>
               </li>
             ))}

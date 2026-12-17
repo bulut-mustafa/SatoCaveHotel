@@ -10,6 +10,7 @@ import { LangSwitch } from "@/components/lang-switch"
 import { RollText } from "@/components/motion/roll-text"
 import { EASE } from "@/lib/motion"
 import { cn } from "@/lib/utils"
+import { bookLink } from "@/lib/booking"
 
 type NavRoom = { id: string; name: string; image: string }
 
@@ -56,7 +57,7 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
     { href: `/${lang}`, label: dict.nav_home },
     { href: `/${lang}/rooms`, label: dict.nav_rooms },
     { href: `/${lang}/activities`, label: dict.nav_activities },
-    { href: `/${lang}/reserve`, label: dict.book_now },
+    { ...bookLink(lang), label: dict.book_now },
     { href: `/${lang}#site-footer`, label: dict.nav_contact },
   ]
 
@@ -119,7 +120,7 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
         {/* Right: book + language */}
         <div className="flex items-center justify-end gap-6">
           <Link
-            href={`/${lang}/reserve`}
+            {...bookLink(lang)}
             className="hidden border border-ink px-[22px] py-[9px] text-label uppercase transition-colors duration-300 hover:bg-ink hover:text-background sm:inline-block"
           >
             <RollText>{dict.book_now}</RollText>
@@ -202,20 +203,20 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
               <Dialog.Close className="text-label uppercase tracking-[0.15em]">{dict.close}</Dialog.Close>
             </div>
             <nav aria-label="Main" className="mt-6 flex flex-col">
-              {mobileLinks.map((l, i) => (
+              {mobileLinks.map(({ label, ...link }, i) => (
                 <motion.div
-                  key={l.href}
+                  key={link.href}
                   initial={{ y: 28, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.8, ease: EASE.outExpo, delay: 0.08 + i * 0.06 }}
                   className="border-b border-line"
                 >
                   <Link
-                    href={l.href}
+                    {...link}
                     onClick={() => setMobileOpen(false)}
                     className="block py-2 font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[1.15]"
                   >
-                    {l.label}
+                    {label}
                   </Link>
                 </motion.div>
               ))}

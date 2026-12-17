@@ -358,5 +358,30 @@
     "select_dates": "Select your dates",
     "price_per_night": "per night",
     "availability_title": "Room Availability"
+  },
+  "home": {
+    "hero_label": "Göreme · Cappadocia",
+    "hero_title": "Carved in stone,\nheld in light.",
+    "local_time": "Göreme",
+    "scroll": "Scroll",
+    "intro_title": "Şato Cave Hotel",
+    "intro_sub": "A family cave house in the heart of Göreme.",
+    "side_note": "KAPADOKYA",
+    "our_rooms": "Our rooms",
+    "rooms_title": "Rooms at Şato, Göreme",
+    "types": {
+      "cave": "Cave room",
+      "arched": "Arched room",
+      "stone": "Stone room"
+    },
+    "guests": "guests",
+    "check_availability": "Check availability",
+    "see_more": "See more",
+    "slide": "Go to slide",
+    "cta_eyebrow": "Beyond the door",
+    "cta_title": "Explore Cappadocia",
+    "explore": "Explore",
+    "reviews_title": "Words from our guests",
+    "reviews_more": "Read on Google"
   }
 }

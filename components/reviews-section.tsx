@@ -1,5 +1,5 @@
-import { Star, ChevronLeft, ChevronRight } from "lucide-react"
-import Image from "next/image"
+import { RevealText } from "@/components/motion/reveal-text"
+import { RollText } from "@/components/motion/roll-text"
 
 interface Review {
   name: string
@@ -62,87 +62,37 @@ async function getGoogleReviews(): Promise<Review[]> {
   }
 }
 
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div className="flex justify-center gap-0.5 mt-2">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <Star
-          key={star}
-          className={`h-3 w-3 ${star <= rating
-            ? "fill-primary text-primary"
-            : "text-border"
-            }`}
-        />
-      ))}
-    </div>
-  )
-}
+type Dict = { reviews_title: string; reviews_more: string }
 
-export async function ReviewsSection({ dict }: { dict: any }) {
+/** Real Google reviews only (spec D3). Renders nothing when there are none. */
+export async function ReviewsSection({ dict }: { dict: Dict }) {
   const reviews = await getGoogleReviews()
-
-  // If no reviews, mock data for the layout demonstration
-  const displayReviews = reviews.length > 0 ? reviews : [
-    { name: "Carlos Garcia", location: "Madrid, Spain 🇪🇸", rating: 5, date: "1 month ago", text: "My stay at Sato Cave Hotel and Resort was absolutely fantastic! The luxurious ambiance and elegant decor made it feel like a true five-star experience. Highly recommended for anyone seeking a top-notch luxury stay!" },
-    { name: "Emma Wilson", location: "Canberra, Australia 🇦🇺", rating: 5, date: "2 months ago", text: "The atmosphere was serene and beautifully decorated, making it ideal for couples. The spa services were excellent, offering a variety of treatments that left us feeling rejuvenated." },
-    { name: "Yui Suzuki", location: "Osaka, Japan 🇯🇵", rating: 5, date: "3 months ago", text: "We had a wonderful family vacation at Sato Hotel and Resort. The resort had something for everyone, including a kids' club, multiple pools, and a variety of activities." },
-    { name: "Klara Braun", location: "Wolfsburg, Germany 🇩🇪", rating: 5, date: "4 months ago", text: "The conference facilities were top-notch, and the staff were incredibly courteous. My room was spacious and comfortable, providing a great place to unwind after meetings." },
-    { name: "Lukas Wagner", location: "Vienna, Austria 🇦🇹", rating: 5, date: "5 months ago", text: "Considering the prices for some dining options to be quite high, the quality is excellent. It's worth considering if you're on a budget. Staff were professional and the location is perfect." }
-  ]
-
-
+  if (reviews.length === 0) return null
 
   return (
-    <section id="reviews" className="bg-background py-24 px-6 lg:px-8 overflow-hidden">
-      <div className="mx-auto max-w-7xl">
-        <div className="text-center max-w-2xl mx-auto mb-20">
-          <h2 className="font-sans text-4xl sm:text-5xl font-medium tracking-tight text-foreground md:text-5xl lg:text-6xl mb-6">
-            {dict?.title || "The Words of Our Guest!"}
-          </h2>
-          <p className="text-base leading-relaxed text-muted-foreground">
-            {dict?.description || "From luxurious rooms and top-notch amenities to friendly staff and delicious dining, our guests share their honest feedback."}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 px-4 sm:px-6">
-          {displayReviews.map((review, i) => (
-            <div
-              key={i}
-              className={`bg-card rounded-2xl p-6 shadow-sm border border-border/40 transition-all duration-300 hover:shadow-md flex flex-col`}
-            >
-
-              <div className="flex-grow">
-                <p className="text-sm leading-relaxed text-muted-foreground text-center line-clamp-6">
-                  {review.text}
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-col items-center justify-center gap-3">
-                <div className="h-10 w-10 overflow-hidden rounded-full bg-border flex items-center justify-center text-xs font-semibold">
-                  {review.name.charAt(0)}
-                </div>
-                <div className="text-center">
-                  <p className="text-sm font-semibold text-foreground">
-                    {review.name}
-                  </p>
-                  <StarRating rating={review.rating} />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 flex items-center justify-center">
-          <a
-            href={reviewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full bg-foreground px-8 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
-          >
-            Leave a Review
+    <section id="reviews" className="py-section text-ink">
+      <div className="flex items-end justify-between gap-6 px-gutter">
+        <RevealText as="h2" className="font-display text-h2" text={dict.reviews_title} />
+        {PLACE_ID && (
+          <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-label uppercase">
+            <RollText>{dict.reviews_more}</RollText>
           </a>
-        </div>
+        )}
       </div>
+
+      <ul className="mt-12 flex snap-x snap-mandatory scroll-px-gutter gap-5 overflow-x-auto px-gutter pb-4 [scrollbar-width:none]" data-lenis-prevent-wheel>
+        {reviews.map((r, i) => (
+          <li key={i} className="flex w-[85vw] shrink-0 snap-start flex-col border-t border-ink/30 pt-6 sm:w-[60vw] lg:w-[38vw]">
+            <p className="text-rose" aria-label={`${r.rating} / 5`}>
+              {"★".repeat(r.rating)}
+            </p>
+            <blockquote className="mt-4 line-clamp-[8] font-display text-[1.25rem] leading-[1.45]">{r.text}</blockquote>
+            <p className="mt-auto pt-6 text-label uppercase text-ink-soft">
+              {r.name} · {r.date}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

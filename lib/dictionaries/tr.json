@@ -358,5 +358,30 @@
     "select_dates": "Tarihlerinizi seçin",
     "price_per_night": "gecelik",
     "availability_title": "Oda Müsaitliği"
+  },
+  "home": {
+    "hero_label": "Göreme · Kapadokya",
+    "hero_title": "Taşa oyulmuş,\nışıkla sarılmış.",
+    "local_time": "Göreme",
+    "scroll": "Kaydır",
+    "intro_title": "Şato Cave Hotel",
+    "intro_sub": "Göreme'nin kalbinde bir aile mağara evi.",
+    "side_note": "KAPADOKYA",
+    "our_rooms": "Odalarımız",
+    "rooms_title": "Şato'da odalar, Göreme",
+    "types": {
+      "cave": "Mağara oda",
+      "arched": "Kemerli oda",
+      "stone": "Taş oda"
+    },
+    "guests": "kişi",
+    "check_availability": "Müsaitlik sor",
+    "see_more": "Detaylar",
+    "slide": "Slayta git",
+    "cta_eyebrow": "Kapının ötesinde",
+    "cta_title": "Kapadokya'yı keşfedin",
+    "explore": "Keşfet",
+    "reviews_title": "Misafirlerimizden",
+    "reviews_more": "Google'da okuyun"
   }
 }

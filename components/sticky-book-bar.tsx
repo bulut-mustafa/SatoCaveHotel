@@ -6,19 +6,14 @@ import { usePathname } from "next/navigation"
 import { MessageCircle } from "lucide-react"
 import { LangSwitch } from "@/components/lang-switch"
 import { cn } from "@/lib/utils"
-
-const WHATSAPP_PHONE = "905451057999"
-const WHATSAPP_TEXT: Record<string, string> = {
-  en: "Hello! I would like to ask about room availability.",
-  tr: "Merhaba! Oda müsaitliği hakkında bilgi almak istiyorum.",
-}
+import { bookLink, whatsappHref } from "@/lib/booking"
 
 export function StickyBookBar({ lang, dict }: { lang: string; dict: { book_short: string; whatsapp: string; location: string } }) {
   const pathname = usePathname() || ""
   const onReserve = /\/reserve(\/|$)/.test(pathname)
   const [pastHero, setPastHero] = useState(false)
   const [footerInView, setFooterInView] = useState(false)
-  const whatsapp = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(WHATSAPP_TEXT[lang] ?? WHATSAPP_TEXT.en)}`
+  const whatsapp = whatsappHref(lang)
 
   // Show after 80% of the first screen; hide while the footer is on screen.
   useEffect(() => {
@@ -61,7 +56,7 @@ export function StickyBookBar({ lang, dict }: { lang: string; dict: { book_short
       <span className="hidden text-[12px] tracking-[0.08em] text-ink-soft md:block">Şato Cave Hotel · {dict.location}</span>
       <div className="ml-auto flex items-center gap-5">
         <Link
-          href={`/${lang}/reserve`}
+          {...bookLink(lang)}
           className="whitespace-nowrap border border-ink/40 px-[14px] py-[5px] text-[13px] uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-ink hover:text-background"
         >
           {dict.book_short}

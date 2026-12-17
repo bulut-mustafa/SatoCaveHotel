@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   }
 }
 import { Header } from "@/components/header"
-import { HeroSection } from "@/components/hero-section"
-import { AboutSection } from "@/components/about-section"
-import { RoomsPreview } from "@/components/rooms-preview"
-import { ActivitiesSection } from "@/components/activities-section"
+import { Hero } from "@/components/home/hero"
+import { IntroBlock } from "@/components/home/intro-block"
+import { RoomsSlider } from "@/components/home/rooms-slider"
+import { ActivitiesCta } from "@/components/home/activities-cta"
 import { ReviewsSection } from "@/components/reviews-section"
 import { Footer } from "@/components/footer"
 
@@ -43,11 +43,11 @@ export default async function HomePage({
   return (
     <main>
       <Header dict={dict.header} lang={lang} />
-      <HeroSection dict={dict.hero} />
-      <AboutSection dict={dict.about} />
-      <RoomsPreview dict={dict.rooms} lang={lang} rooms={rooms} />
-      <ActivitiesSection dict={dict.activities} lang={lang} />
-      <ReviewsSection dict={dict.reviews} />
+      <Hero dict={dict.home} />
+      <IntroBlock dict={dict.home} text={dict.about.description} lang={lang} />
+      <RoomsSlider rooms={rooms} dict={dict.home} lang={lang} />
+      <ActivitiesCta dict={dict.home} text={dict.activities.description} lang={lang} />
+      <ReviewsSection dict={dict.home} />
       <Footer dict={dict.footer} lang={lang} contact={contact} />
     </main>
   )
