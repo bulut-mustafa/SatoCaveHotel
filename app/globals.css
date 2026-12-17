@@ -217,8 +217,8 @@ body::after {
 .intro { position: fixed; inset: 0; z-index: 100; background: var(--sato-bg-alt); pointer-events: none; }
 .intro.is-gl { background: transparent; }
 html[data-intro="skip"] .intro { display: none; }
-html[data-intro-pending]:not([data-intro]) { overflow: hidden; animation: intro-unlock 0s 10s forwards; }
-/* If the loader's JS never runs, give the page back after 10s. */
-html[data-intro-pending]:not([data-intro]) .intro { animation: intro-hide 0s 10s forwards; }
+html[data-intro-pending]:not([data-intro]) { overflow: hidden; animation: intro-unlock 0s 7s forwards; }
+/* If the loader's JS never runs, give the page back after 7s. */
+html[data-intro-pending]:not([data-intro]) .intro { animation: intro-hide 0s 7s forwards; }
 @keyframes intro-unlock { to { overflow: auto; } }
 @keyframes intro-hide { to { visibility: hidden; } }

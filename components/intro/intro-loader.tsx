@@ -8,8 +8,8 @@ import { FRAG, VERT } from "./shader"
 import { INTRO_EVENT, INTRO_KEY, introFinished } from "./use-intro"
 
 // Timings from the Casa Tori loader (docs/redesign-study/01-intro-hero.md).
-const MIN_MS = 3400
-const FAILSAFE_MS = 9000
+const MIN_MS = 1800
+const FAILSAFE_MS = 6000
 const WORDS = ["Merhaba", "Hello", "Bonjour", "Hola", "Hallo", "こんにちは"]
 const PAPER = [0.949, 0.922, 0.882] // #F2EBE1
 const INK = [0.227, 0.196, 0.169] // #3A322B
@@ -169,14 +169,14 @@ export function IntroLoader() {
     raf = requestAnimationFrame(frame)
 
     // Entrance
-    run(animate(logoRef.current!, { opacity: [0, 1], scale: [0.97, 1], filter: ["blur(8px)", "blur(0px)"] }, { duration: 1.8, ease: EASE.outPower2, delay: 0.55 }))
-    run(animate(state, { ink: 1 }, { duration: 3, ease: "easeOut", delay: 0.3 }))
-    later(350, () => drop(w / 2, h / 2, 1))
-    later(1250, () => drop(w / 2 + 60, h / 2 - 30, 0.45))
-    later(1100, () => setWord(0))
+    run(animate(logoRef.current!, { opacity: [0, 1], scale: [0.97, 1], filter: ["blur(8px)", "blur(0px)"] }, { duration: 1.1, ease: EASE.outPower2, delay: 0.25 }))
+    run(animate(state, { ink: 1 }, { duration: 1.8, ease: "easeOut", delay: 0.15 }))
+    later(200, () => drop(w / 2, h / 2, 1))
+    later(800, () => drop(w / 2 + 60, h / 2 - 30, 0.45))
+    later(600, () => setWord(0))
     const fill = (v: number) => fillRef.current && (fillRef.current.style.width = `${v}%`)
     const bar = { v: 0 }
-    run(animate(bar, { v: 88 }, { duration: 3.2, ease: EASE.outPower2, delay: 0.2, onUpdate: () => fill(bar.v) }))
+    run(animate(bar, { v: 88 }, { duration: 1.7, ease: EASE.outPower2, delay: 0.1, onUpdate: () => fill(bar.v) }))
 
     // Exit: bar to 100, last drop, logo blurs out, paper dissolves from the center.
     const cleanup = () => {
@@ -190,7 +190,7 @@ export function IntroLoader() {
       stops.forEach((s) => s())
       run(
         animate(bar, { v: 100 }, {
-          duration: 0.6,
+          duration: 0.35,
           ease: EASE.outPower2,
           onUpdate: () => fill(bar.v),
           onComplete: () => {
@@ -198,8 +198,8 @@ export function IntroLoader() {
             setWord(-1)
             run(animate(logoRef.current!, { opacity: 0, scale: 1.04, filter: "blur(6px)" }, { duration: 0.7, ease: EASE.inPower2 }))
             run(animate(barRef.current!, { opacity: 0 }, { duration: 0.4 }))
-            later(550, finishPage) // the page starts entering while the water opens
-            if (g) run(animate(state, { exit: 1 }, { duration: 1.6, ease: EASE.inOutPower2, delay: 0.25, onComplete: cleanup }))
+            later(350, finishPage) // the page starts entering while the water opens
+            if (g) run(animate(state, { exit: 1 }, { duration: 1.1, ease: EASE.inOutPower2, delay: 0.1, onComplete: cleanup }))
             else run(animate(rootRef.current!, { opacity: 0 }, { duration: 1, ease: EASE.inOutPower2, delay: 0.25, onComplete: cleanup }))
           },
         }),
