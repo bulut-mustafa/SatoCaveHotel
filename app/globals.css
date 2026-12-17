@@ -4,42 +4,53 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0); /* Pure White */
-  --foreground: oklch(0.145 0 0); /* Near Black */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.145 0 0);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0 0); /* Very light gray */
-  --secondary-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.145 0 0);
+  /* Sato redesign tokens — see docs/redesign-study/SPEC.md §2 */
+  --sato-bg: #F6F1EA;          /* tuff cream */
+  --sato-bg-alt: #F2EBE1;
+  --sato-ink: #3A322B;         /* volcanic brown-black, 11.2:1 on bg */
+  --sato-ink-soft: #6E6258;    /* 5.3:1 on bg, body-safe */
+  --sato-muted: #8A7F75;       /* 3.5:1, large text only */
+  --sato-accent: #C9B8A3;      /* sand */
+  --sato-rose: #9C6B5E;        /* Rose Valley, rare */
+  --sato-on-photo: #F3E8DA;
+  --sato-overlay: rgb(30 22 16 / 0.55);
+
+  --background: var(--sato-bg);
+  --foreground: var(--sato-ink);
+  --card: var(--sato-bg);
+  --card-foreground: var(--sato-ink);
+  --popover: var(--sato-bg);
+  --popover-foreground: var(--sato-ink);
+  --primary: var(--sato-ink);
+  --primary-foreground: var(--sato-bg);
+  --secondary: var(--sato-bg-alt);
+  --secondary-foreground: var(--sato-ink);
+  --muted: var(--sato-bg-alt);
+  --muted-foreground: var(--sato-ink-soft);
+  --accent: var(--sato-bg-alt);
+  --accent-foreground: var(--sato-ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0 0);
-  --input: oklch(0.92 0 0);
-  --ring: oklch(0.145 0 0);
+  --border: rgb(58 50 43 / 0.16);
+  --input: rgb(58 50 43 / 0.28);
+  --ring: var(--sato-ink);
   --chart-1: oklch(0.55 0.14 40);
   --chart-2: oklch(0.70 0.08 75);
   --chart-3: oklch(0.40 0.03 50);
   --chart-4: oklch(0.80 0.10 75);
   --chart-5: oklch(0.50 0.10 40);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --hero-overlay: oklch(0 0 0 / 0.4);
-  --hero-foreground: oklch(1 0 0);
-  --warm: oklch(0.97 0 0);
-  --stone: oklch(0.92 0 0);
+  --sidebar: var(--sato-bg-alt);
+  --sidebar-foreground: var(--sato-ink);
+  --sidebar-primary: var(--sato-ink);
+  --sidebar-primary-foreground: var(--sato-bg);
+  --sidebar-accent: var(--sato-bg);
+  --sidebar-accent-foreground: var(--sato-ink);
+  --sidebar-border: rgb(58 50 43 / 0.16);
+  --sidebar-ring: var(--sato-ink-soft);
+  --hero-overlay: var(--sato-overlay);
+  --hero-foreground: var(--sato-on-photo);
+  --warm: var(--sato-bg-alt);
+  --stone: var(--sato-accent);
 }
 
 .dark {
@@ -78,8 +89,52 @@
 }
 
 @theme inline {
-  --font-sans: 'DM Sans', 'Geist', 'Geist Fallback';
-  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-forum), 'Cormorant Garamond', Georgia, serif;
+  --font-display: var(--font-forum), 'Cormorant Garamond', Georgia, serif;
+
+  /* brand colors as utilities: bg-ink, text-ink-soft, border-line ... */
+  --color-ink: var(--sato-ink);
+  --color-ink-soft: var(--sato-ink-soft);
+  --color-sand: var(--sato-accent);
+  --color-rose: var(--sato-rose);
+  --color-on-photo: var(--sato-on-photo);
+  --color-overlay: var(--sato-overlay);
+  --color-line: rgb(58 50 43 / 0.16);
+  --color-bg-alt: var(--sato-bg-alt);
+
+  /* type scale (desktop value reached at ~1470px) */
+  --text-display: clamp(3rem, 10vw, 11rem);
+  --text-display--line-height: 1.06;
+  --text-h1: clamp(2.5rem, 5.45vw, 5rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(2rem, 3.1vw, 2.8125rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.5625rem, 1.9vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-body-lg: clamp(0.9375rem, 1.16vw, 1.0625rem);
+  --text-body-lg--line-height: 1.45;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.08em;
+
+  /* layout */
+  --spacing-gutter: max(1.25rem, 3vw);
+  --spacing-section: max(4rem, 10vw);
+
+  /* square corners everywhere (rounded-full stays for dots/avatars) */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+
+  /* motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-power3: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-inout-power3: cubic-bezier(0.645, 0.045, 0.355, 1);
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-hero-overlay: var(--hero-overlay);
   --color-hero-foreground: var(--hero-foreground);
@@ -129,4 +184,19 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Film-grain over the whole page (Casa Tori uses a 6% canvas noise; a static tile is ~free) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background-image: url("/images/grain.png");
+  background-size: 180px 180px;
+  opacity: 0.05;
+}
+@media (prefers-reduced-transparency: reduce) {
+  body::after { display: none; }
 }

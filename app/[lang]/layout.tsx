@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { DM_Sans, Playfair_Display } from 'next/font/google'
+import { Figtree, Forum } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import '../globals.css'
 import { WhatsAppButton } from '@/components/whatsapp-button'
-const _dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const _playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
+const figtree = Figtree({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600'], variable: '--font-figtree', display: 'swap' })
+const forum = Forum({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-forum', display: 'swap' })
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -65,7 +65,7 @@ export default async function RootLayout({
 }>) {
   const { lang } = await params
   return (
-    <html lang={lang}>
+    <html lang={lang} className={`${figtree.variable} ${forum.variable}`}>
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
