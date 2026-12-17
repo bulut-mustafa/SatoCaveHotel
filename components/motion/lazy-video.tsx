@@ -7,8 +7,18 @@ import { cn } from "@/lib/utils"
  * Muted looping background video. Loads only near the viewport, pauses off screen.
  * With reduced motion it stays on the poster.
  */
-export function LazyVideo({ src, poster, className, eager = false }: { src: string; poster: string; className?: string; eager?: boolean }) {
+export function LazyVideo({ src, poster, className, eager = false, paused = false }: { src: string; poster: string; className?: string; eager?: boolean; paused?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
+  const pausedRef = useRef(paused)
+  pausedRef.current = paused
+
+  // Covered by something else: stop decoding; resume when uncovered and visible.
+  useEffect(() => {
+    const v = ref.current
+    if (!v?.src) return
+    if (paused) v.pause()
+    else v.play().catch(() => {})
+  }, [paused])
 
   useEffect(() => {
     const v = ref.current
@@ -17,7 +27,7 @@ export function LazyVideo({ src, poster, className, eager = false }: { src: stri
       ([e]) => {
         if (e.isIntersecting) {
           if (!v.src) v.src = src
-          v.play().catch(() => {})
+          if (!pausedRef.current) v.play().catch(() => {})
         } else v.pause()
       },
       { rootMargin: "200px 0px" },

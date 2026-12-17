@@ -2,9 +2,9 @@
 
 import { useRef } from "react"
 import Image from "next/image"
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
+import { motion, useScroll, useSpring, useTransform } from "framer-motion"
 import { SCRUB_SPRING } from "@/lib/motion"
-import { useScrub } from "@/components/motion/hooks"
+import { useReduceMotion, useScrub } from "@/components/motion/hooks"
 
 // Our own loose two-side layout: top % of the tall grid, left %, width (desktop vw / mobile vw), drift (vh).
 const SLOTS = [
@@ -50,7 +50,7 @@ function Photo({ src, slot, index, reduce }: { src: string; slot: (typeof SLOTS)
 /** Sticky title in the middle while seven detail photos drift past over it. */
 export function Collage({ title, photos }: { title: string; photos: string[] }) {
   const ref = useRef<HTMLElement>(null)
-  const reduce = !!useReducedMotion()
+  const reduce = useReduceMotion()
   const p = useScrub(ref, ["start 35%", "end end"])
   const scale = useTransform(p, [0, 0.3], [1, 0.6])
   const opacity = useTransform(p, [0.75, 1], [1, 0])

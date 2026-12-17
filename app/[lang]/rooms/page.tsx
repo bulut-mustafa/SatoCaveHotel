@@ -4,7 +4,8 @@ import { Footer } from "@/components/footer"
 import { getDictionary } from "@/lib/dictionary"
 import { getRooms, getContact } from "@/lib/content"
 import type { Locale } from "@/i18n-config"
-import { RoomsGrid } from "@/components/rooms/rooms-grid"
+import { RoomCard } from "@/components/rooms/room-card"
+import { RevealText } from "@/components/motion/reveal-text"
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params
@@ -38,21 +39,19 @@ export default async function RoomsPage({
     <main>
       <Header dict={dict.header} lang={lang} />
 
-      <section className="bg-background px-6 pt-32 pb-8 lg:px-8 border-b border-border">
-        <div className="mx-auto max-w-7xl text-center py-12">
-          <p className="mb-6 text-sm md:text-xs tracking-[0.3em] text-muted-foreground uppercase">
-            {dict.rooms_page.subtitle}
-          </p>
-          <h1 className="font-serif text-5xl md:text-6xl text-foreground font-normal tracking-wide">
-            {dict.rooms_page.title}
-          </h1>
-          <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
-            {dict.rooms_page.description}
-          </p>
+      <section className="grid gap-8 px-gutter pb-16 pt-[calc(75px+8vw)] text-ink md:grid-cols-[5fr_6fr] md:gap-[6vw]">
+        <div>
+          <p className="text-label uppercase text-ink-soft">{dict.rooms_page.eyebrow}</p>
+          <RevealText as="h1" className="mt-4 font-display text-h1" text={dict.rooms_page.title} />
         </div>
+        <RevealText as="p" by="line" className="self-end text-body-lg font-light leading-[1.7] text-ink-soft" text={dict.rooms_page.description} />
       </section>
 
-      <RoomsGrid dict={dict} rooms={rooms} lang={lang} />
+      <section className="grid gap-x-5 gap-y-20 px-gutter pb-section md:grid-cols-2">
+        {rooms.map((room, i) => (
+          <RoomCard key={room.id} room={room} dict={dict.home} lang={lang} priority={i < 2} sizes="(min-width: 768px) 47vw, 94vw" />
+        ))}
+      </section>
 
       <Footer dict={dict.footer} lang={lang} contact={contact} />
     </main>

@@ -78,7 +78,7 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
         )}
       >
         {/* Left: desktop nav / mobile burger */}
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[14px] font-light lg:flex">
+        <nav aria-label={dict.menu} className="hidden items-center gap-7 text-[14px] font-light lg:flex">
           <button
             type="button"
             aria-expanded={megaOpen}
@@ -104,6 +104,7 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
           onClick={() => setMobileOpen(true)}
           className="flex h-10 w-10 flex-col items-start justify-center gap-[7px] lg:hidden"
           aria-label={dict.menu}
+          aria-expanded={mobileOpen}
         >
           <span className="block h-px w-7 bg-current" />
           <span className="block h-px w-5 bg-current" />
@@ -202,7 +203,7 @@ export function HeaderClient({ dict, lang, rooms }: { dict: any; lang: string; r
               <BrandLogo variant="mark" className="h-9 w-auto" />
               <Dialog.Close className="text-label uppercase tracking-[0.15em]">{dict.close}</Dialog.Close>
             </div>
-            <nav aria-label="Main" className="mt-6 flex flex-col">
+            <nav aria-label={dict.menu} className="mt-6 flex flex-col">
               {mobileLinks.map(({ label, ...link }, i) => (
                 <motion.div
                   key={link.href}

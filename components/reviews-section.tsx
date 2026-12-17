@@ -83,7 +83,7 @@ export async function ReviewsSection({ dict }: { dict: Dict }) {
       <ul className="mt-12 flex snap-x snap-mandatory scroll-px-gutter gap-5 overflow-x-auto px-gutter pb-4 [scrollbar-width:none]" data-lenis-prevent-wheel>
         {reviews.map((r, i) => (
           <li key={i} className="flex w-[85vw] shrink-0 snap-start flex-col border-t border-ink/30 pt-6 sm:w-[60vw] lg:w-[38vw]">
-            <p className="text-rose" aria-label={`${r.rating} / 5`}>
+            <p className="text-rose" role="img" aria-label={`${r.rating} / 5`}>
               {"★".repeat(r.rating)}
             </p>
             <blockquote className="mt-4 line-clamp-[8] font-display text-[1.25rem] leading-[1.45]">{r.text}</blockquote>

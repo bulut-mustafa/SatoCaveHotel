@@ -53,7 +53,7 @@ export default async function HomePage({
       <Header dict={dict.header} lang={lang} />
       <Hero dict={dict.home} />
       <IntroBlock dict={dict.home} text={dict.about.description} lang={lang} />
-      <RoomsSlider rooms={rooms} dict={dict.home} lang={lang} />
+      <RoomsSlider title={dict.home.rooms_title} rooms={rooms} dict={dict.home} lang={lang} />
       <Collage title={dict.home.collage_title} photos={collage} />
       <Vision label={dict.home.vision_label} panels={dict.home.panels} images={panels} cta={dict.home.explore_rooms} lang={lang} />
       <CurvedLine text={dict.home.curved} />

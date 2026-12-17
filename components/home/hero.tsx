@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import { LazyVideo } from "@/components/motion/lazy-video"
 import { useIntroReady } from "@/components/intro/use-intro"
 import { EASE } from "@/lib/motion"
+import { useReduceMotion } from "@/components/motion/hooks"
 
 type Dict = { hero_label: string; hero_title: string; local_time: string; scroll: string }
 
@@ -28,11 +29,12 @@ function LocalClock({ label }: { label: string }) {
 /** Inset video below the header; the title rises when the intro loader is gone. */
 export function Hero({ dict }: { dict: Dict }) {
   const ready = useIntroReady()
+  const reduce = useReduceMotion()
   const lines = dict.hero_title.split("\n")
   const rise = (i: number) => ({
     initial: { y: "105%" },
     animate: ready ? { y: "0%" } : undefined,
-    transition: { duration: 1.1, ease: EASE.outExpo, delay: 0.1 + i * 0.07 },
+    transition: reduce ? { duration: 0 } : { duration: 1.1, ease: EASE.outExpo, delay: 0.1 + i * 0.07 },
   })
 
   return (

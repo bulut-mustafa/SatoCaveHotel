@@ -3,8 +3,9 @@
 import { useLayoutEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { AnimatePresence, motion, useMotionTemplate, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
+import { AnimatePresence, motion, useMotionTemplate, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion"
 import { LazyVideo } from "@/components/motion/lazy-video"
+import { useReduceMotion } from "@/components/motion/hooks"
 import { RollText } from "@/components/motion/roll-text"
 import { EASE, SCRUB_SPRING } from "@/lib/motion"
 import { cn } from "@/lib/utils"
@@ -21,7 +22,7 @@ const GROW_END = 0.16 // share of the scroll used to grow the frame (about 1 scr
 export function Vision({ label, panels, images, cta, lang }: Props) {
   const ref = useRef<HTMLElement>(null)
   const rowRef = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useReduceMotion()
   const [step, setStep] = useState(-1) // -1 = still growing
   const [offsets, setOffsets] = useState<number[]>([])
 
@@ -50,10 +51,10 @@ export function Vision({ label, panels, images, cta, lang }: Props) {
   // Reduced motion: a plain stack, no pin.
   if (reduce) {
     return (
-      <section className="bg-ink text-on-photo">
+      <section ref={ref} className="bg-ink text-on-photo">
         {panels.map((p, i) => (
           <div key={i} className="relative px-gutter py-section">
-            <Image src={images[i]} alt="" fill sizes="100vw" className="object-cover opacity-40" />
+            <Image src={images[i] ?? images[0] ?? "/images/sato-night.jpg"} alt="" fill sizes="100vw" className="object-cover opacity-40" />
             <div className="relative">
               <h3 className="font-display text-h1">{p.word}</h3>
               <p className="mt-6 max-w-[48ch] text-body-lg font-light">{p.text}</p>
@@ -67,9 +68,9 @@ export function Vision({ label, panels, images, cta, lang }: Props) {
   const active = Math.max(step, 0)
   return (
     <section ref={ref} className="relative h-[600svh] bg-background">
-      <div className="sticky top-0 h-svh overflow-hidden [--fh:calc(var(--fw)*9/16)] [--fw:86vw] md:[--fw:32vw]">
+      <div data-reveal className="sticky top-0 h-svh overflow-hidden [--fh:calc(var(--fw)*9/16)] [--fw:86vw] md:[--fw:32vw]">
         <motion.div className="absolute inset-0 bg-ink" style={{ clipPath: clip }}>
-          <LazyVideo src="/videos/compressed/horse.mp4" poster="/images/home/horse-poster.jpg" />
+          <LazyVideo src="/videos/compressed/horse.mp4" poster="/images/home/horse-poster.jpg" paused={step >= 0} />
           {images.slice(0, panels.length).map((src, i) => (
             <div key={i} className={cn("absolute inset-0 transition-opacity duration-[600ms] ease-[var(--ease-inout-power3)]", step === i ? "opacity-100" : "opacity-0")}>
               <Image src={src} alt="" fill sizes="100vw" className="object-cover" />
@@ -78,7 +79,7 @@ export function Vision({ label, panels, images, cta, lang }: Props) {
           <div className="absolute inset-0 bg-overlay" />
         </motion.div>
 
-        <div className={cn("relative flex h-full flex-col pt-[5rem] text-on-photo transition-opacity duration-500 md:pt-[9rem]", step < 0 ? "opacity-0" : "opacity-100")}>
+        <div inert={step < 0} className={cn("relative flex h-full flex-col pt-[5rem] text-on-photo transition-opacity duration-500 md:pt-[9rem]", step < 0 ? "opacity-0" : "opacity-100")}>
           <div className="flex items-center gap-4 px-gutter text-label uppercase">
             {label}
             <span className="h-px flex-1 bg-on-photo/70" aria-hidden />

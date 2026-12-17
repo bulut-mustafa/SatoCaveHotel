@@ -86,10 +86,22 @@
     "book_short": "Book"
   },
   "rooms_page": {
-    "subtitle": "Accommodations",
-    "title": "Our Rooms & Suites",
-    "description": "Eight uniquely designed retreats, each offering a distinct experience of coastal luxury and serene comfort.",
-    "view_details": "View Details"
+    "eyebrow": "Accommodations",
+    "title": "Our cave rooms",
+    "description": "Eight cave and stone rooms carved into the rock of Göreme, each with its own shape, light and quiet.",
+    "from": "From",
+    "night": "night",
+    "book": "Book this room",
+    "all_rooms": "All rooms",
+    "size": "Size",
+    "bed": "Bed",
+    "guests": "Guests",
+    "highlights": "Highlights",
+    "amenities": "In the room",
+    "other_rooms": "Other rooms",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "photo": "Photo"
   },
   "room_details": {
     "white-stone-room-bathtub": {

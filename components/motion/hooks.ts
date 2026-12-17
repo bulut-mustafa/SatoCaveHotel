@@ -10,6 +10,19 @@ export function useScrub(target: RefObject<HTMLElement | null>, offset: UseScrol
   return useSpring(scrollYProgress, SCRUB_SPRING)
 }
 
+/** Reduced-motion preference, false until mounted so server and first client render match. */
+export function useReduceMotion() {
+  const [reduce, setReduce] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReduce(mq.matches)
+    const on = () => setReduce(mq.matches)
+    mq.addEventListener("change", on)
+    return () => mq.removeEventListener("change", on)
+  }, [])
+  return reduce
+}
+
 /** True on devices with a real mouse/trackpad. False during SSR and on touch. */
 export function useFinePointer() {
   const [fine, setFine] = useState(false)
