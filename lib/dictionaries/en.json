@@ -78,7 +78,7 @@
     "rights": "Sato Cave Hotel. All rights reserved.",
     "explore": "Explore",
     "social": "Social",
-    "closing": "In the silence of the stone",
+    "closing": "In the silence of the cave",
     "book": "Book your stay",
     "whatsapp": "Ask on WhatsApp",
     "tagline": "Authentic cave rooms in Göreme, Cappadocia",
@@ -88,7 +88,7 @@
   "rooms_page": {
     "eyebrow": "Accommodations",
     "title": "Our cave rooms",
-    "description": "Eight cave and stone rooms carved into the rock of Göreme, each with its own shape, light and quiet.",
+    "description": "Eight cave rooms carved into the rock of Göreme, each with its own shape, light and quiet.",
     "from": "From",
     "night": "night",
     "book": "Ask about this room",
@@ -374,9 +374,7 @@
   },
   "home": {
     "hero_label": "Göreme · Cappadocia",
-    "hero_title": "Carved in stone,\nheld in light.",
     "local_time": "Göreme",
-    "scroll": "Scroll",
     "intro_title": "Şato Cave Hotel",
     "intro_sub": "A family cave house in the heart of Göreme.",
     "side_note": "KAPADOKYA",
@@ -401,14 +399,14 @@
     "panels": [
       {
         "word": "Carved Stillness",
-        "text": "Rooms cut into soft volcanic tuff keep the outside world at a distance. Mornings begin slowly here, in cool stone and quiet light."
+        "text": "Rooms cut into soft volcanic tuff keep the outside world at a distance. Mornings begin slowly here, in the cool of the cave and quiet light."
       },
       {
-        "word": "Timeless Stone",
+        "word": "Ancient Caves",
         "text": "The walls around you have stood for centuries. We restored them with care, keeping the marks of the people who lived here before."
       },
       {
-        "word": "Intimate Caves",
+        "word": "Intimate Rooms",
         "text": "Only a few rooms, each with its own shape and character. You will know our names, and we will know yours."
       },
       {
@@ -417,6 +415,8 @@
       }
     ],
     "explore_rooms": "Explore the rooms",
-    "curved": "Wake to balloons over the fairy chimneys of Göreme"
+    "curved": "Wake to balloons over the fairy chimneys of Göreme",
+    "prev": "Previous review",
+    "next": "Next review"
   }
 }

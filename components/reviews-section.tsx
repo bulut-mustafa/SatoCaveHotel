@@ -1,5 +1,6 @@
 import { RevealText } from "@/components/motion/reveal-text"
 import { RollText } from "@/components/motion/roll-text"
+import { ReviewsRow } from "@/components/reviews-row"
 
 interface Review {
   name: string
@@ -62,7 +63,7 @@ async function getGoogleReviews(): Promise<Review[]> {
   }
 }
 
-type Dict = { reviews_title: string; reviews_more: string }
+type Dict = { reviews_title: string; reviews_more: string; prev: string; next: string }
 
 /** Real Google reviews only (spec D3). Renders nothing when there are none. */
 export async function ReviewsSection({ dict }: { dict: Dict }) {
@@ -80,7 +81,7 @@ export async function ReviewsSection({ dict }: { dict: Dict }) {
         )}
       </div>
 
-      <ul className="mt-12 flex snap-x snap-mandatory scroll-px-gutter gap-5 overflow-x-auto px-gutter pb-4 [scrollbar-width:none]" data-lenis-prevent-wheel>
+      <ReviewsRow labels={{ prev: dict.prev, next: dict.next }}>
         {reviews.map((r, i) => (
           <li key={i} className="flex w-[85vw] shrink-0 snap-start flex-col border-t border-ink/30 pt-6 sm:w-[60vw] lg:w-[38vw]">
             <p className="text-rose" role="img" aria-label={`${r.rating} / 5`}>
@@ -92,7 +93,7 @@ export async function ReviewsSection({ dict }: { dict: Dict }) {
             </p>
           </li>
         ))}
-      </ul>
+      </ReviewsRow>
     </section>
   )
 }

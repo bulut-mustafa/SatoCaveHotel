@@ -78,7 +78,7 @@
     "rights": "Sato Cave Hotel. Tüm hakları saklıdır.",
     "explore": "Keşfet",
     "social": "Sosyal",
-    "closing": "Taşın sessizliğinde",
+    "closing": "Mağaranın sessizliğinde",
     "book": "Konaklamanızı ayırtın",
     "whatsapp": "WhatsApp'tan sorun",
     "tagline": "Göreme, Kapadokya'da otantik mağara odaları",
@@ -88,7 +88,7 @@
   "rooms_page": {
     "eyebrow": "Konaklama",
     "title": "Mağara odalarımız",
-    "description": "Göreme'nin kayasına oyulmuş sekiz mağara ve taş oda; her birinin kendi biçimi, ışığı ve sessizliği var.",
+    "description": "Göreme'nin kayasına oyulmuş sekiz mağara oda; her birinin kendi biçimi, ışığı ve sessizliği var.",
     "from": "Başlangıç",
     "night": "gece",
     "book": "Müsaitlik sor",
@@ -374,9 +374,7 @@
   },
   "home": {
     "hero_label": "Göreme · Kapadokya",
-    "hero_title": "Taşa oyulmuş,\nışıkla sarılmış.",
     "local_time": "Göreme",
-    "scroll": "Kaydır",
     "intro_title": "Şato Cave Hotel",
     "intro_sub": "Göreme'nin kalbinde bir aile mağara evi.",
     "side_note": "KAPADOKYA",
@@ -401,14 +399,14 @@
     "panels": [
       {
         "word": "Oyulmuş Sessizlik",
-        "text": "Yumuşak volkanik tüfe oyulan odalar dış dünyayı uzakta tutar. Burada sabahlar yavaşça, serin taşın ve sakin ışığın içinde başlar."
+        "text": "Yumuşak volkanik tüfe oyulan odalar dış dünyayı uzakta tutar. Burada sabahlar yavaşça, mağaranın serinliğinde ve sakin ışığın içinde başlar."
       },
       {
-        "word": "Zamansız Taş",
+        "word": "Kadim Mağaralar",
         "text": "Etrafınızdaki duvarlar yüzyıllardır ayakta. Onları özenle restore ettik, burada daha önce yaşayanların izlerini koruyarak."
       },
       {
-        "word": "Samimi Mağaralar",
+        "word": "Samimi Odalar",
         "text": "Yalnızca birkaç oda, her birinin kendi biçimi ve karakteri var. Bizim adlarımızı bileceksiniz, biz de sizinkini."
       },
       {
@@ -417,6 +415,8 @@
       }
     ],
     "explore_rooms": "Odaları keşfedin",
-    "curved": "Göreme'nin peri bacaları üzerinde balonlarla uyanın"
+    "curved": "Göreme'nin peri bacaları üzerinde balonlarla uyanın",
+    "prev": "Önceki yorum",
+    "next": "Sonraki yorum"
   }
 }
