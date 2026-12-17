@@ -1,0 +1,435 @@
+{
+  "header": {
+    "hotel_name": "SATO",
+    "hotel_subtitle": "Cave Hotel",
+    "nav_home": "首页",
+    "nav_rooms": "客房",
+    "nav_breakfast": "早餐",
+    "nav_reviews": "评价",
+    "nav_location": "位置",
+    "nav_activities": "活动",
+    "book_now": "立即预订",
+    "nav_contact": "联系我们",
+    "menu": "菜单",
+    "close": "关闭",
+    "all_rooms": "全部客房"
+  },
+  "hero": {
+    "location": "Goreme, Cappadocia",
+    "title_line_1": "Authentic Cave Living in Cappadocia",
+    "title_line_2_a": "Comfort Room",
+    "title_line_2_b": "Today!",
+    "description": "Historic cave rooms, breathtaking terrace, and the warmth of a local family welcome in the heart of Göreme.",
+    "cta": "Booking",
+    "tag_1": "Enchanting",
+    "tag_2": "Unique",
+    "tag_3": "Rejuvenate"
+  },
+  "about": {
+    "subtitle": "Sato Cave Hotel",
+    "title_part_1": "位于格雷梅中心的地道洞穴酒店，舒适的客房、温暖的待客之道，以及难忘的",
+    "title_part_2": "卡帕多奇亚美景。",
+    "description": "Sato Cave Hotel 是格雷梅一座修复的历史老宅，洞穴客房与现代舒适兼备。清晨在全景露台上醒来，看热气球飘过精灵烟囱，再以一顿传统土耳其早餐开启新的一天。",
+    "features": {
+      "fairy_chimneys": "精灵烟囱",
+      "balloon_views": "热气球景观",
+      "cave_rooms": "洞穴客房",
+      "turkish_breakfast": "土耳其早餐"
+    }
+  },
+  "rooms": {
+    "title_line_1": "选择最适合您的客房",
+    "title_line_2": "享受完美住宿",
+    "description": "挑选最适合您的那一间。",
+    "booking": "预订",
+    "view_all": "查看全部客房",
+    "from": "起价",
+    "night": "晚"
+  },
+  "facilities": {
+    "title_line_1": "Premier Facilities and",
+    "title_line_2": "Guest Services",
+    "description": "Experience the ultimate in comfort and style by choosing the perfect room tailored to your needs.",
+    "see_all": "See All",
+    "f1": "Mini Bar",
+    "f2": "Workspace",
+    "f3": "Jacuzzi Bathroom",
+    "f4": "Library Room",
+    "f5": "Restaurant"
+  },
+  "sights": {
+    "title_line_1": "Experience the Local",
+    "title_line_2": "Culture and Sights",
+    "description": "We offer a range of world-class facilities to ensure your stay is both comfortable and memorable.",
+    "more_info": "More Info"
+  },
+  "reviews": {
+    "title": "The Words of Our Guest!",
+    "description": "From luxurious rooms and top-notch amenities to friendly staff and authentic dining, our guests share their honest feedback."
+  },
+  "footer": {
+    "description": "Sato Cave Hotel 位于格雷梅中心，是一座精心修复的历史建筑，提供地道的洞穴客房，并可全景远眺卡帕多奇亚的精灵烟囱。",
+    "quick_links": "快速链接",
+    "contact": "联系方式",
+    "newsletter": "订阅",
+    "newsletter_desc": "订阅以获取专属优惠和酒店资讯。",
+    "placeholder": "您的邮箱",
+    "join": "订阅",
+    "rights": "Sato Cave Hotel 版权所有。",
+    "explore": "探索",
+    "social": "社交媒体",
+    "closing": "在洞穴的静谧之中",
+    "book": "预订住宿",
+    "whatsapp": "通过 WhatsApp 咨询",
+    "tagline": "卡帕多奇亚格雷梅的地道洞穴客房",
+    "location": "格雷梅 · 卡帕多奇亚",
+    "book_short": "预订"
+  },
+  "rooms_page": {
+    "eyebrow": "住宿",
+    "title": "我们的洞穴客房",
+    "description": "位于格雷梅中心的洞穴客房，每一间都有自己的个性。",
+    "from": "起价",
+    "night": "晚",
+    "book": "咨询此客房",
+    "all_rooms": "全部客房",
+    "size": "面积",
+    "bed": "床型",
+    "guests": "入住人数",
+    "highlights": "特色",
+    "amenities": "客房设施",
+    "other_rooms": "其他客房",
+    "prev": "上一张",
+    "next": "下一张",
+    "photo": "照片"
+  },
+  "room_details": {
+    "white-stone-room-bathtub": {
+      "name": "White Stone Room with Bathtub",
+      "tagline": "卡帕多奇亚石砌建筑中的极简优雅",
+      "description": "White Stone Room 将极简设计与卡帕多奇亚传统石墙和拱顶之美相结合，营造出宁静而精致的氛围。",
+      "amenities": [
+        "独立浴缸",
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁"
+      ],
+      "highlights": [
+        "地道的石砌拱顶",
+        "极简室内设计",
+        "放松身心的浴缸",
+        "自然的洞穴氛围"
+      ]
+    },
+    "arena-stone-room-bathtub": {
+      "name": "Arena Stone Room with Bathtub",
+      "tagline": "温暖质感与柔和灯光交织的浪漫石屋",
+      "description": "Arena Stone Room 以温暖浪漫的氛围迎接客人，在卡帕多奇亚传统石砌建筑中融入自然质感与柔和色调。",
+      "amenities": [
+        "独立浴缸",
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁"
+      ],
+      "highlights": [
+        "浪漫温馨的氛围",
+        "天然石材质感",
+        "房内独立浴缸",
+        "地道的卡帕多奇亚设计"
+      ]
+    },
+    "cooper-cave": {
+      "name": "Cooper Cave",
+      "tagline": "保留手工石墙的精心修复洞穴客房",
+      "description": "Cooper Cave 保留并精心修复了手工凿成的石墙，展现卡帕多奇亚的历史风貌，并以暖色调和传统装饰点缀。",
+      "amenities": [
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁"
+      ],
+      "highlights": [
+        "手工凿成的历史石墙",
+        "温暖的传统配色",
+        "地道的卡帕多奇亚工艺",
+        "舒适的洞穴生活体验"
+      ]
+    },
+    "olive-cave": {
+      "name": "Olive Cave",
+      "tagline": "富有自然魅力的温馨私密洞穴",
+      "description": "Olive Cave 带来舒适私密的洞穴体验：简约、自然的质感和用心的细节，体现卡帕多奇亚独特的个性。",
+      "amenities": [
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁"
+      ],
+      "highlights": [
+        "私密的洞穴氛围",
+        "柔和的自然质感",
+        "地道的石材环境",
+        "适合安静的住宿"
+      ]
+    },
+    "black-stone-room-bathtub": {
+      "name": "Black Stone Room with Bathtub",
+      "tagline": "经由私人隧道抵达的时尚石屋",
+      "description": "Black Stone Room 位于一条独特石隧道的尽头，浪漫而时尚，具有地道的洞穴特色，并配有放松身心的独立浴缸。",
+      "amenities": [
+        "独立浴缸",
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁",
+        "小镇景观"
+      ],
+      "highlights": [
+        "独特的隧道入口",
+        "优雅的洞穴氛围",
+        "房内独立浴缸",
+        "美丽的小镇景观"
+      ]
+    },
+    "moon-cave": {
+      "name": "Moon Cave",
+      "tagline": "色调柔美、个性独特的宁静洞穴",
+      "description": "Moon Cave 拥有独特的个性，位于酒店最安静的一角，带来平和而沉浸的洞穴体验。",
+      "amenities": [
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁"
+      ],
+      "highlights": [
+        "深邃的洞穴氛围",
+        "安静隐秘",
+        "独特的配色",
+        "保留原有的韵味"
+      ]
+    },
+    "amber-cave": {
+      "name": "Amber Cave",
+      "tagline": "融合历史与传统织物的宽敞洞穴客房",
+      "description": "Amber Cave 将土耳其传统装饰与百年洞穴的历史风貌相结合，舒适与地道兼得。",
+      "amenities": [
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁",
+        "阅读灯"
+      ],
+      "highlights": [
+        "传统织物点缀",
+        "历史洞穴环境",
+        "宽敞舒适的布局",
+        "安静的阅读角"
+      ]
+    },
+    "almond-cave-bathtub": {
+      "name": "Almond Cave with Bathtub",
+      "tagline": "为放松而设计的私密洞穴",
+      "description": "Almond Cave 提供宁静私密的洞穴空间，客人可在独立浴缸中放松，被卡帕多奇亚天然石材所环绕。",
+      "amenities": [
+        "独立浴缸",
+        "独立卫浴",
+        "雨淋花洒",
+        "休息区",
+        "中央供暖",
+        "免费 Wi-Fi",
+        "茶和咖啡",
+        "免费饮用水",
+        "吹风机",
+        "毛巾和床品",
+        "每日客房清洁"
+      ],
+      "highlights": [
+        "房内独立浴缸",
+        "安静隐秘的洞穴氛围",
+        "天然石材环境",
+        "适合放松身心"
+      ]
+    }
+  },
+  "room_modal": {
+    "size": "Size",
+    "guests": "Guests",
+    "bed": "Bed",
+    "about_experience": "About the Experience",
+    "in_room_amenities": "In-Room Amenities",
+    "night": "night"
+  },
+  "activities": {
+    "title_line_1": "探索",
+    "title_line_2": "卡帕多奇亚的奇观",
+    "description": "难忘的体验就在酒店门口。",
+    "see_all_activities": "查看全部活动",
+    "hot_air_balloons": {
+      "title": "热气球",
+      "short_text": "日出时飞越精灵烟囱。",
+      "description": "从空中感受卡帕多奇亚的魔力。在日出的霞光中，缓缓飘过精灵烟囱与火山岩地貌。",
+      "image_url": "https://images.unsplash.com/photo-1527668752968-14ce70a6c766?q=80&w=2670&auto=format&fit=crop"
+    },
+    "horseback_riding": {
+      "title": "骑马",
+      "short_text": "骑行穿越美丽的山谷。",
+      "description": "卡帕多奇亚被称为“美丽马匹之乡”，非常适合骑马。在向导带领下，于日出或日落时探索隐秘小径、葱郁山谷和古老岩石。",
+      "image_url": "https://images.unsplash.com/photo-1601053155169-d4da7c68ba09?q=80&w=2670&auto=format&fit=crop"
+    },
+    "green_tour": {
+      "title": "绿线游",
+      "short_text": "地下城与伊赫拉拉山谷。",
+      "description": "卡帕多奇亚南部一日游：徒步伊赫拉拉山谷，参观规模宏大的代林库尤地下城，探访塞利梅修道院。",
+      "image_url": "https://images.unsplash.com/photo-1707577519126-dfbacdd945f3?q=80&w=2670&auto=format&fit=crop"
+    },
+    "red_tour": {
+      "title": "红线游",
+      "short_text": "标志性的精灵烟囱与露天博物馆。",
+      "description": "经典的卡帕多奇亚之旅：参观著名的格雷梅露天博物馆，欣赏德夫伦特和帕夏巴山谷的奇特岩石，并在阿瓦诺斯观看传统制陶。",
+      "image_url": "https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?q=80&w=2574&auto=format&fit=crop"
+    },
+    "pottery_making": {
+      "title": "阿瓦诺斯制陶",
+      "short_text": "亲手制作陶艺作品。",
+      "description": "阿瓦诺斯的制陶传统可追溯至赫梯时期。走进当地作坊，看匠人用克孜勒河的红土塑形，再亲手试做一件。",
+      "image_url": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=2670&auto=format&fit=crop"
+    },
+    "underground_cities": {
+      "title": "地下城",
+      "short_text": "深入古老的地下世界。",
+      "description": "走进凯马克勒或代林库尤等多层地下城，探索早期基督徒修建的隧道迷宫、隐秘房间、酒窖和通风井。",
+      "image_url": "https://images.unsplash.com/photo-1442129524672-1c2ce0c131ed?q=80&w=2676&auto=format&fit=crop"
+    },
+    "details_button": "详情",
+    "book_activity": "申请预订",
+    "close": "关闭",
+    "ask": "通过 WhatsApp 咨询"
+  },
+  "reserve": {
+    "page_title": "预订客房",
+    "select_room": "选择客房",
+    "check_in": "入住",
+    "check_out": "退房",
+    "nights": "晚",
+    "per_night": "/ 晚",
+    "total": "总计",
+    "guest_name": "姓名",
+    "email": "电子邮箱",
+    "phone": "电话 / WhatsApp",
+    "num_guests": "入住人数",
+    "special_requests": "特殊要求（可选）",
+    "submit": "提交预订申请",
+    "success_title": "已收到预订申请",
+    "success_message": "我们将在 24 小时内与您联系确认预订。",
+    "unavailable_warning": "所选日期不可预订，请选择其他日期。",
+    "see_availability": "查看空房",
+    "book_now": "立即预订",
+    "select_dates": "选择日期",
+    "price_per_night": "每晚",
+    "availability_title": "客房空房情况"
+  },
+  "home": {
+    "hero_label": "格雷梅 · 卡帕多奇亚",
+    "local_time": "格雷梅",
+    "intro_title": "Sato Cave Hotel",
+    "intro_sub": "格雷梅中心的一座家庭洞穴宅院。",
+    "side_note": "KAPADOKYA",
+    "our_rooms": "我们的客房",
+    "rooms_title": "Sato Cave 的客房",
+    "types": {
+      "cave": "洞穴客房",
+      "arched": "拱顶客房",
+      "stone": "石屋客房"
+    },
+    "guests": "位客人",
+    "check_availability": "查询空房",
+    "see_more": "查看更多",
+    "slide": "前往幻灯片",
+    "cta_eyebrow": "门外的世界",
+    "cta_title": "探索卡帕多奇亚",
+    "explore": "探索",
+    "reviews_title": "客人的评价",
+    "reviews_more": "在 Google 上阅读",
+    "collage_title": "格雷梅的\n一处静地。",
+    "vision_label": "Sato · 格雷梅",
+    "panels": [
+      {
+        "word": "用心的宁静",
+        "text": "柔和的光线、天然的材质、安静的比例。这里没有喧嚣，也没有匆忙；每一处细节都为让身体慢下来、让心随之安定而设。"
+      },
+      {
+        "word": "时光留存",
+        "text": "我们的洞穴客房保留着世代相传的韵味。我们轻柔地修复它们，让过往在每一面墙、每一道拱中依然可感，同时拥有今日的舒适。"
+      },
+      {
+        "word": "二人小憩",
+        "text": "有些客房专为两人而设：深浴缸、烛光，以及环绕身边的石墙。一个远离白日喧嚣、只属于你们两人的地方。"
+      },
+      {
+        "word": "露台晨光",
+        "text": "早餐在我们的露台上供应，可远眺格雷梅和精灵烟囱的开阔景色。慢慢享用，山谷不会离开。"
+      }
+    ],
+    "explore_rooms": "浏览客房",
+    "curved": "醒来时，热气球正飘过格雷梅的精灵烟囱",
+    "prev": "上一条评价",
+    "next": "下一条评价",
+    "rooms_note": "每一间客房都经过精心设计，带来独特的体验。",
+    "prev_photo": "上一张",
+    "next_photo": "下一张"
+  },
+  "meta": {
+    "site_title": "Sato Cave Hotel | 卡帕多奇亚格雷梅的洞穴酒店",
+    "site_description": "位于卡帕多奇亚格雷梅的地道洞穴客房。热气球美景、全景露台和传统土耳其早餐。",
+    "home_description": "Sato Cave Hotel 是格雷梅一座修复的历史老宅，拥有洞穴客房、全景露台，可远眺卡帕多奇亚的热气球。",
+    "rooms_title": "客房",
+    "rooms_description": "格雷梅中心的八间洞穴客房，部分配有独立浴缸，每一间都有自己的个性。",
+    "activities_title": "活动与旅行",
+    "activities_description": "从 Sato Cave Hotel 出发探索卡帕多奇亚：热气球、骑马、绿线游、地下城等。",
+    "reserve_title": "预订客房"
+  }
+}

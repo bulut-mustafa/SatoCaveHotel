@@ -421,5 +421,15 @@
     "rooms_note": "Each room is thoughtfully designed for a unique experience.",
     "prev_photo": "Previous photo",
     "next_photo": "Next photo"
+  },
+  "meta": {
+    "site_title": "Sato Cave Hotel | Authentic Cave Hotel in Göreme, Cappadocia",
+    "site_description": "Stay in authentic cave rooms at Sato Cave Hotel in Göreme, Cappadocia. Hot air balloon views, panoramic terrace, and traditional Turkish breakfast.",
+    "home_description": "Sato Cave Hotel, a restored historic house in Göreme with cave rooms, a panoramic terrace and views of Cappadocia's hot air balloons.",
+    "rooms_title": "Rooms",
+    "rooms_description": "Eight cave rooms in the heart of Göreme, some with a private bathtub. Each with its own character.",
+    "activities_title": "Activities & Tours",
+    "activities_description": "Discover Cappadocia activities from Sato Cave Hotel: hot air balloon rides, horseback riding, green tours, underground cities, and more.",
+    "reserve_title": "Reserve a Room"
   }
 }

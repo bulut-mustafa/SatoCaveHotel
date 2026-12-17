@@ -421,5 +421,15 @@
     "rooms_note": "Her oda, eşsiz bir deneyim için özenle tasarlandı.",
     "prev_photo": "Önceki fotoğraf",
     "next_photo": "Sonraki fotoğraf"
+  },
+  "meta": {
+    "site_title": "Sato Cave Hotel | Göreme, Kapadokya'da Otantik Mağara Oteli",
+    "site_description": "Göreme, Kapadokya'da Sato Cave Hotel'de otantik mağara odalarında kalın. Sıcak hava balonu manzaraları, panoramik teras ve geleneksel Türk kahvaltısı.",
+    "home_description": "Sato Cave Hotel, Göreme'de mağara odaları, panoramik terası ve Kapadokya balon manzarasıyla restore edilmiş tarihi bir ev.",
+    "rooms_title": "Odalar",
+    "rooms_description": "Göreme'nin merkezinde, bazıları özel küvetli sekiz mağara oda. Her birinin kendine özgü bir karakteri var.",
+    "activities_title": "Aktiviteler",
+    "activities_description": "Sato Cave Hotel'den Kapadokya aktivitelerini keşfedin: sıcak hava balonu, at binme, yeşil tur, yeraltı şehirleri ve daha fazlası.",
+    "reserve_title": "Oda Rezervasyonu"
   }
 }

@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation"
 import { i18n } from "@/i18n-config"
 import { cn } from "@/lib/utils"
 
-/** "EN | TR" — the current language is underlined; links keep the current page. */
+/** "EN | TR | ES | RU | ZH" — the current language is underlined; links keep the current page. */
 export function LangSwitch({ lang, className }: { lang: string; className?: string }) {
   const pathname = usePathname() || `/${lang}`
-  const rest = pathname.replace(/^\/(en|tr)(?=\/|$)/, "")
+  const rest = pathname.replace(new RegExp(`^/(${i18n.locales.join("|")})(?=/|$)`), "")
   return (
     <div className={cn("flex items-center gap-2 text-[12px] tracking-[0.15em]", className)}>
       {i18n.locales.map((l, i) => (

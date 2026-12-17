@@ -22,24 +22,26 @@ async function _getRooms(lang: Locale): Promise<FullRoom[]> {
         kv.get<RoomContent>(`rooms:content:${lang}:${id}`),
       ])
 
-      if (!data || !content) {
-        return hardcoded.find((r) => r.id === id) ?? null
-      }
+      const fallback = hardcoded.find((r) => r.id === id)
+      if (!data) return fallback ?? null
+      // Languages the admin does not edit (es, ru, zh) take their text from the dictionary.
+      const text = content ?? fallback
+      if (!text) return null
 
       return {
         id,
-        name: content.name,
+        name: text.name,
         type: data.type,
-        tagline: content.tagline,
-        description: content.description ?? "",
+        tagline: text.tagline,
+        description: text.description ?? "",
         price: data.price,
         size: data.size,
         capacity: data.capacity,
         bedType: data.bedType,
         image: data.mainImage || data.images?.[0] || "",
         images: data.images ?? [],
-        amenities: content.amenities ?? [],
-        highlights: content.highlights ?? [],
+        amenities: text.amenities ?? [],
+        highlights: text.highlights ?? [],
       } satisfies FullRoom
     })
   )

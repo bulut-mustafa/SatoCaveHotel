@@ -12,7 +12,7 @@ export async function generateMetadata({
   params: Promise<{ lang: Locale }>
 }): Promise<Metadata> {
   const { lang } = await params
-  return { title: lang === "en" ? "Reserve a Room" : "Oda Rezervasyonu" }
+  return { title: (await getDictionary(lang)).meta.reserve_title }
 }
 
 export default async function ReservePage({

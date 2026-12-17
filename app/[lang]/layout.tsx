@@ -5,12 +5,12 @@ import Script from 'next/script'
 import '../globals.css'
 import { StickyBookBar } from '@/components/sticky-book-bar'
 import { getDictionary } from '@/lib/dictionary'
-import type { Locale } from '@/i18n-config'
+import { OG_LOCALE, type Locale } from '@/i18n-config'
 import { SmoothScroll } from '@/components/motion/smooth-scroll'
 import { IntroLoader } from '@/components/intro/intro-loader'
 import { INTRO_HEAD_SCRIPT } from '@/components/intro/use-intro'
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600'], variable: '--font-figtree', display: 'swap' })
-const forum = Forum({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-forum', display: 'swap' })
+const forum = Forum({ subsets: ['latin', 'latin-ext', 'cyrillic'], weight: '400', variable: '--font-forum', display: 'swap' })
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -33,21 +33,18 @@ const jsonLd = {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://satocavehotel.com'
+  const dict = await getDictionary(lang as Locale)
   return {
     metadataBase: new URL(base),
     title: {
-      default: lang === 'en'
-        ? 'Sato Cave Hotel | Authentic Cave Hotel in Göreme, Cappadocia'
-        : "Sato Cave Hotel | Göreme, Kapadokya'da Otantik Mağara Oteli",
+      default: dict.meta.site_title,
       template: '%s | Sato Cave Hotel',
     },
-    description: lang === 'en'
-      ? 'Stay in authentic cave rooms at Sato Cave Hotel in Göreme, Cappadocia. Hot air balloon views, panoramic terrace, and traditional Turkish breakfast.'
-      : "Göreme, Kapadokya'da Sato Cave Hotel'de otantik mağara odalarında kalın. Sıcak hava balonu manzaraları, panoramik teras ve geleneksel Türk kahvaltısı.",
+    description: dict.meta.site_description,
     openGraph: {
       type: 'website',
       siteName: 'Sato Cave Hotel',
-      locale: lang === 'tr' ? 'tr_TR' : 'en_US',
+      locale: OG_LOCALE[lang as Locale] ?? 'en_US',
       images: [{ url: '/images/cappadocia-hero-1.webp', width: 1920, height: 1080, alt: 'Sato Cave Hotel panoramic view' }],
     },
     twitter: { card: 'summary_large_image', images: ['/images/cappadocia-hero-1.webp'] },

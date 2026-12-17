@@ -11,7 +11,7 @@ import { RoomsSlider } from "@/components/home/rooms-slider"
 import { getDictionary } from "@/lib/dictionary"
 import { getRooms, getContact } from "@/lib/content"
 import { bookLink } from "@/lib/booking"
-import type { Locale } from "@/i18n-config"
+import { languageAlternates, type Locale } from "@/i18n-config"
 
 type Params = { params: Promise<{ lang: Locale; id: string }> }
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: room.tagline || room.description.slice(0, 155),
     alternates: {
       canonical: `${base}/${lang}/rooms/${id}`,
-      languages: { en: `${base}/en/rooms/${id}`, tr: `${base}/tr/rooms/${id}` },
+      languages: languageAlternates(base, `/rooms/${id}`),
     },
     openGraph: { type: "website", title: room.name, url: `${base}/${lang}/rooms/${id}`, images: room.image ? [room.image] : undefined },
   }

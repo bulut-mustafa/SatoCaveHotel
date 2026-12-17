@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getDictionary } from "@/lib/dictionary"
 import { getActivities, getContact } from "@/lib/content"
-import type { Locale } from "@/i18n-config"
+import { languageAlternates, type Locale } from "@/i18n-config"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import Image from "next/image"
@@ -14,14 +14,13 @@ import { cn } from "@/lib/utils"
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://satocavehotel.com'
+  const dict = await getDictionary(lang)
   return {
-    title: lang === 'en' ? 'Activities & Tours' : 'Aktiviteler',
-    description: lang === 'en'
-      ? 'Discover Cappadocia activities from Sato Cave Hotel — hot air balloon rides, horseback riding, green tours, underground cities, and more.'
-      : "Sato Cave Hotel'den Kapadokya aktivitelerini keşfedin — sıcak hava balonu turları, at binme, yeşil turlar, yeraltı şehirleri ve daha fazlası.",
+    title: dict.meta.activities_title,
+    description: dict.meta.activities_description,
     alternates: {
       canonical: `${base}/${lang}/activities`,
-      languages: { en: `${base}/en/activities`, tr: `${base}/tr/activities` },
+      languages: languageAlternates(base, "/activities"),
     },
     openGraph: { url: `${base}/${lang}/activities` },
   }

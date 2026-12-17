@@ -1,0 +1,435 @@
+{
+  "header": {
+    "hotel_name": "SATO",
+    "hotel_subtitle": "Cave Hotel",
+    "nav_home": "Inicio",
+    "nav_rooms": "Habitaciones",
+    "nav_breakfast": "Desayuno",
+    "nav_reviews": "Opiniones",
+    "nav_location": "Ubicación",
+    "nav_activities": "Actividades",
+    "book_now": "Reservar",
+    "nav_contact": "Contacto",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "all_rooms": "Todas las habitaciones"
+  },
+  "hero": {
+    "location": "Goreme, Cappadocia",
+    "title_line_1": "Authentic Cave Living in Cappadocia",
+    "title_line_2_a": "Comfort Room",
+    "title_line_2_b": "Today!",
+    "description": "Historic cave rooms, breathtaking terrace, and the warmth of a local family welcome in the heart of Göreme.",
+    "cta": "Booking",
+    "tag_1": "Enchanting",
+    "tag_2": "Unique",
+    "tag_3": "Rejuvenate"
+  },
+  "about": {
+    "subtitle": "Sato Cave Hotel",
+    "title_part_1": "Un hotel cueva auténtico en el corazón de Göreme, con habitaciones cómodas, un trato cercano y vistas inolvidables de",
+    "title_part_2": " Capadocia.",
+    "description": "Sato Cave Hotel es una casa histórica restaurada en Göreme, con habitaciones cueva y comodidades modernas. Despierte con los globos sobrevolando las chimeneas de hadas, visibles desde nuestra terraza panorámica, y empiece el día con un desayuno turco tradicional.",
+    "features": {
+      "fairy_chimneys": "Chimeneas de hadas",
+      "balloon_views": "Vistas a los globos",
+      "cave_rooms": "Habitaciones cueva",
+      "turkish_breakfast": "Desayuno turco"
+    }
+  },
+  "rooms": {
+    "title_line_1": "Elija la habitación ideal",
+    "title_line_2": "para su estancia",
+    "description": "Elija la habitación que mejor se adapte a usted.",
+    "booking": "Reserva",
+    "view_all": "Ver todas las habitaciones",
+    "from": "Desde",
+    "night": "noche"
+  },
+  "facilities": {
+    "title_line_1": "Premier Facilities and",
+    "title_line_2": "Guest Services",
+    "description": "Experience the ultimate in comfort and style by choosing the perfect room tailored to your needs.",
+    "see_all": "See All",
+    "f1": "Mini Bar",
+    "f2": "Workspace",
+    "f3": "Jacuzzi Bathroom",
+    "f4": "Library Room",
+    "f5": "Restaurant"
+  },
+  "sights": {
+    "title_line_1": "Experience the Local",
+    "title_line_2": "Culture and Sights",
+    "description": "We offer a range of world-class facilities to ensure your stay is both comfortable and memorable.",
+    "more_info": "More Info"
+  },
+  "reviews": {
+    "title": "The Words of Our Guest!",
+    "description": "From luxurious rooms and top-notch amenities to friendly staff and authentic dining, our guests share their honest feedback."
+  },
+  "footer": {
+    "description": "En el corazón de Göreme, Sato Cave Hotel es una casa histórica restaurada con habitaciones cueva auténticas y vistas panorámicas de las chimeneas de hadas de Capadocia.",
+    "quick_links": "Enlaces",
+    "contact": "Contacto",
+    "newsletter": "Boletín",
+    "newsletter_desc": "Suscríbase para recibir ofertas y novedades del hotel.",
+    "placeholder": "Su correo electrónico",
+    "join": "Suscribirse",
+    "rights": "Sato Cave Hotel. Todos los derechos reservados.",
+    "explore": "Explorar",
+    "social": "Redes",
+    "closing": "En el silencio de la cueva",
+    "book": "Reserve su estancia",
+    "whatsapp": "Escríbanos por WhatsApp",
+    "tagline": "Habitaciones cueva auténticas en Göreme, Capadocia",
+    "location": "Göreme · Capadocia",
+    "book_short": "Reservar"
+  },
+  "rooms_page": {
+    "eyebrow": "Alojamiento",
+    "title": "Nuestras habitaciones cueva",
+    "description": "Habitaciones cueva en el corazón de Göreme, cada una con su propio carácter.",
+    "from": "Desde",
+    "night": "noche",
+    "book": "Consultar esta habitación",
+    "all_rooms": "Todas las habitaciones",
+    "size": "Tamaño",
+    "bed": "Cama",
+    "guests": "Huéspedes",
+    "highlights": "Lo especial",
+    "amenities": "En la habitación",
+    "other_rooms": "Otras habitaciones",
+    "prev": "Foto anterior",
+    "next": "Foto siguiente",
+    "photo": "Foto"
+  },
+  "room_details": {
+    "white-stone-room-bathtub": {
+      "name": "White Stone Room with Bathtub",
+      "tagline": "Elegancia minimalista en la arquitectura de piedra de Capadocia",
+      "description": "La White Stone Room une un diseño minimalista con la belleza de los muros de piedra y las bóvedas tradicionales de Capadocia, en un ambiente tranquilo y refinado.",
+      "amenities": [
+        "Bañera privada",
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria"
+      ],
+      "highlights": [
+        "Arquitectura auténtica de piedra abovedada",
+        "Interiorismo minimalista",
+        "Bañera para relajarse",
+        "Ambiente natural de cueva"
+      ]
+    },
+    "arena-stone-room-bathtub": {
+      "name": "Arena Stone Room with Bathtub",
+      "tagline": "Un refugio romántico de piedra, con texturas cálidas y luz suave",
+      "description": "La Arena Stone Room recibe a sus huéspedes con un ambiente cálido y romántico, con texturas naturales y tonos suaves dentro de la arquitectura de piedra de Capadocia.",
+      "amenities": [
+        "Bañera privada",
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria"
+      ],
+      "highlights": [
+        "Ambiente romántico y acogedor",
+        "Texturas de piedra natural",
+        "Bañera privada en la habitación",
+        "Diseño auténtico de Capadocia"
+      ]
+    },
+    "cooper-cave": {
+      "name": "Cooper Cave",
+      "tagline": "Una habitación cueva restaurada con muros auténticos hechos a mano",
+      "description": "Cooper Cave conserva sus muros de piedra tallados a mano, restaurados con cuidado, que reflejan el carácter histórico de Capadocia, con tonos cálidos y detalles tradicionales.",
+      "amenities": [
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria"
+      ],
+      "highlights": [
+        "Muros históricos tallados a mano",
+        "Paleta de colores cálida y tradicional",
+        "Artesanía auténtica de Capadocia",
+        "La comodidad de vivir en una cueva"
+      ]
+    },
+    "olive-cave": {
+      "name": "Olive Cave",
+      "tagline": "Una cueva acogedora e íntima con encanto natural",
+      "description": "Olive Cave ofrece una estancia cómoda e íntima en una cueva, con sencillez, texturas naturales y detalles cuidados que reflejan el carácter único de Capadocia.",
+      "amenities": [
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria"
+      ],
+      "highlights": [
+        "Ambiente íntimo de cueva",
+        "Texturas naturales suaves",
+        "Entorno de piedra auténtico",
+        "Ideal para una estancia tranquila"
+      ]
+    },
+    "black-stone-room-bathtub": {
+      "name": "Black Stone Room with Bathtub",
+      "tagline": "Un refugio de piedra con estilo, al que se llega por un túnel privado",
+      "description": "Al final de un singular túnel de piedra, la Black Stone Room ofrece un ambiente romántico y elegante, con carácter de cueva auténtica y una bañera privada.",
+      "amenities": [
+        "Bañera privada",
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria",
+        "Vistas al pueblo"
+      ],
+      "highlights": [
+        "Entrada única por un túnel",
+        "Ambiente de cueva elegante",
+        "Bañera privada en la habitación",
+        "Bonitas vistas al pueblo"
+      ]
+    },
+    "moon-cave": {
+      "name": "Moon Cave",
+      "tagline": "Un rincón de cueva tranquilo, con tonos suaves y carácter propio",
+      "description": "Moon Cave tiene un carácter propio y ofrece una experiencia de cueva serena en la parte más tranquila del hotel.",
+      "amenities": [
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria"
+      ],
+      "highlights": [
+        "Ambiente de cueva profunda",
+        "Tranquila y apartada",
+        "Paleta de colores única",
+        "Carácter auténtico conservado"
+      ]
+    },
+    "amber-cave": {
+      "name": "Amber Cave",
+      "tagline": "Una amplia habitación cueva que une historia y texturas tradicionales",
+      "description": "Amber Cave combina detalles decorativos turcos tradicionales con el carácter histórico de una cueva centenaria: comodidad y autenticidad a partes iguales.",
+      "amenities": [
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria",
+        "Lámpara de lectura"
+      ],
+      "highlights": [
+        "Textiles tradicionales",
+        "Entorno de cueva histórica",
+        "Distribución amplia y cómoda",
+        "Rincón de lectura tranquilo"
+      ]
+    },
+    "almond-cave-bathtub": {
+      "name": "Almond Cave with Bathtub",
+      "tagline": "Un refugio de cueva privado pensado para descansar",
+      "description": "Almond Cave ofrece un entorno de cueva tranquilo e íntimo, donde relajarse en una bañera privada rodeado de las texturas de piedra natural de Capadocia.",
+      "amenities": [
+        "Bañera privada",
+        "Baño privado",
+        "Ducha de lluvia",
+        "Zona de estar",
+        "Calefacción central",
+        "Wi-Fi gratuito",
+        "Set de té y café",
+        "Agua de cortesía",
+        "Secador de pelo",
+        "Toallas y ropa de cama",
+        "Limpieza diaria"
+      ],
+      "highlights": [
+        "Bañera privada en la habitación",
+        "Ambiente de cueva tranquilo y apartado",
+        "Entorno de piedra natural",
+        "Ideal para relajarse"
+      ]
+    }
+  },
+  "room_modal": {
+    "size": "Size",
+    "guests": "Guests",
+    "bed": "Bed",
+    "about_experience": "About the Experience",
+    "in_room_amenities": "In-Room Amenities",
+    "night": "night"
+  },
+  "activities": {
+    "title_line_1": "Descubra las maravillas",
+    "title_line_2": "de Capadocia",
+    "description": "Experiencias inolvidables a la puerta del hotel.",
+    "see_all_activities": "Ver todas las actividades",
+    "hot_air_balloons": {
+      "title": "Vuelos en globo",
+      "short_text": "Sobrevuele las chimeneas de hadas al amanecer.",
+      "description": "Vea Capadocia desde el cielo. Flote sobre el paisaje de chimeneas de hadas y formaciones volcánicas mientras el sol sale y tiñe el cielo de color.",
+      "image_url": "https://images.unsplash.com/photo-1527668752968-14ce70a6c766?q=80&w=2670&auto=format&fit=crop"
+    },
+    "horseback_riding": {
+      "title": "Paseos a caballo",
+      "short_text": "Cabalgue por los valles.",
+      "description": "Capadocia, la «tierra de los caballos hermosos», es ideal para montar a caballo. Recorra senderos escondidos, valles verdes y formaciones rocosas en una ruta guiada al amanecer o al atardecer.",
+      "image_url": "https://images.unsplash.com/photo-1601053155169-d4da7c68ba09?q=80&w=2670&auto=format&fit=crop"
+    },
+    "green_tour": {
+      "title": "Tour verde",
+      "short_text": "Ciudades subterráneas y el valle de Ihlara.",
+      "description": "Una excursión de día completo por el sur de Capadocia: caminata por el valle de Ihlara, visita a la gran ciudad subterránea de Derinkuyu y al monasterio de Selime.",
+      "image_url": "https://images.unsplash.com/photo-1707577519126-dfbacdd945f3?q=80&w=2670&auto=format&fit=crop"
+    },
+    "red_tour": {
+      "title": "Tour rojo",
+      "short_text": "Chimeneas de hadas y museos al aire libre.",
+      "description": "La experiencia clásica de Capadocia: el Museo al Aire Libre de Göreme, las formaciones rocosas de los valles de Devrent y Paşabağ, y la alfarería tradicional de Avanos.",
+      "image_url": "https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?q=80&w=2574&auto=format&fit=crop"
+    },
+    "pottery_making": {
+      "title": "Alfarería en Avanos",
+      "short_text": "Cree su propia pieza de barro.",
+      "description": "Avanos es famosa por una tradición alfarera que se remonta a los hititas. Visite un taller local, vea a los maestros trabajar la arcilla roja del río Kızılırmak y pruebe a hacer su propia pieza.",
+      "image_url": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=2670&auto=format&fit=crop"
+    },
+    "underground_cities": {
+      "title": "Ciudades subterráneas",
+      "short_text": "Un viaje a mundos bajo tierra.",
+      "description": "Descienda a las ciudades subterráneas de varios niveles, como Kaymaklı o Derinkuyu, con laberintos de túneles, salas ocultas, bodegas y pozos de ventilación excavados por los primeros cristianos.",
+      "image_url": "https://images.unsplash.com/photo-1442129524672-1c2ce0c131ed?q=80&w=2676&auto=format&fit=crop"
+    },
+    "details_button": "Detalles",
+    "book_activity": "Solicitar reserva",
+    "close": "Cerrar",
+    "ask": "Pregúntenos por WhatsApp"
+  },
+  "reserve": {
+    "page_title": "Reservar una habitación",
+    "select_room": "Elija una habitación",
+    "check_in": "Llegada",
+    "check_out": "Salida",
+    "nights": "noches",
+    "per_night": "/ noche",
+    "total": "Total",
+    "guest_name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono / WhatsApp",
+    "num_guests": "Número de huéspedes",
+    "special_requests": "Peticiones especiales (opcional)",
+    "submit": "Solicitar reserva",
+    "success_title": "Solicitud recibida",
+    "success_message": "Nos pondremos en contacto en 24 horas para confirmar su reserva.",
+    "unavailable_warning": "Estas fechas no están disponibles. Elija otras fechas.",
+    "see_availability": "Ver disponibilidad",
+    "book_now": "Reservar",
+    "select_dates": "Elija sus fechas",
+    "price_per_night": "por noche",
+    "availability_title": "Disponibilidad"
+  },
+  "home": {
+    "hero_label": "Göreme · Capadocia",
+    "local_time": "Göreme",
+    "intro_title": "Sato Cave Hotel",
+    "intro_sub": "Una casa cueva familiar en el corazón de Göreme.",
+    "side_note": "KAPADOKYA",
+    "our_rooms": "Habitaciones",
+    "rooms_title": "Habitaciones en Sato Cave",
+    "types": {
+      "cave": "Habitación cueva",
+      "arched": "Habitación abovedada",
+      "stone": "Habitación de piedra"
+    },
+    "guests": "huéspedes",
+    "check_availability": "Consultar disponibilidad",
+    "see_more": "Ver más",
+    "slide": "Ir a la diapositiva",
+    "cta_eyebrow": "Más allá de la puerta",
+    "cta_title": "Descubra Capadocia",
+    "explore": "Explorar",
+    "reviews_title": "Lo que dicen nuestros huéspedes",
+    "reviews_more": "Leer en Google",
+    "collage_title": "Un lugar tranquilo\nen Göreme.",
+    "vision_label": "Sato · Göreme",
+    "panels": [
+      {
+        "word": "Calma cuidada",
+        "text": "Luz suave, materiales naturales y espacios de proporciones serenas. Aquí nada es ruidoso ni apresurado; cada detalle está pensado para que el cuerpo se detenga y la mente lo acompañe."
+      },
+      {
+        "word": "Fiel al tiempo",
+        "text": "Nuestras habitaciones cueva conservan el carácter que han tenido durante generaciones. Las restauramos con delicadeza, para que el pasado se sienta en cada muro y cada arco, junto a la comodidad de hoy."
+      },
+      {
+        "word": "Refugios para dos",
+        "text": "Algunas habitaciones están pensadas para dos: una bañera honda, la luz de las velas, muros de piedra a su alrededor. Un lugar para estar a solas juntos, lejos del día."
+      },
+      {
+        "word": "Mañanas en la terraza",
+        "text": "El desayuno se sirve en nuestra terraza, con una amplia vista sobre Göreme y sus chimeneas de hadas. Sin prisa; el valle no se va a ninguna parte."
+      }
+    ],
+    "explore_rooms": "Ver las habitaciones",
+    "curved": "Despierte con globos sobre las chimeneas de hadas de Göreme",
+    "prev": "Opinión anterior",
+    "next": "Opinión siguiente",
+    "rooms_note": "Cada habitación está pensada para una experiencia única.",
+    "prev_photo": "Foto anterior",
+    "next_photo": "Foto siguiente"
+  },
+  "meta": {
+    "site_title": "Sato Cave Hotel | Hotel cueva auténtico en Göreme, Capadocia",
+    "site_description": "Habitaciones cueva auténticas en Göreme, Capadocia. Vistas a los globos aerostáticos, terraza panorámica y desayuno turco tradicional.",
+    "home_description": "Sato Cave Hotel, una casa histórica restaurada en Göreme con habitaciones cueva, terraza panorámica y vistas a los globos de Capadocia.",
+    "rooms_title": "Habitaciones",
+    "rooms_description": "Ocho habitaciones cueva en el corazón de Göreme, algunas con bañera privada. Cada una con su propio carácter.",
+    "activities_title": "Actividades y excursiones",
+    "activities_description": "Actividades en Capadocia desde Sato Cave Hotel: vuelos en globo, paseos a caballo, tour verde, ciudades subterráneas y más.",
+    "reserve_title": "Reservar una habitación"
+  }
+}

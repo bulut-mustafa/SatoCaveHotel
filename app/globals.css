@@ -89,9 +89,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-serif: var(--font-forum), 'Cormorant Garamond', Georgia, serif;
-  --font-display: var(--font-forum), 'Cormorant Garamond', Georgia, serif;
+  --font-display: var(--font-forum), 'Cormorant Garamond', Georgia, 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
 
   /* brand colors as utilities: bg-ink, text-ink-soft, border-line ... */
   --color-ink: var(--sato-ink);
