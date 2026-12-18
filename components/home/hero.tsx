@@ -26,7 +26,7 @@ function LocalClock({ label }: { label: string }) {
 export function Hero({ dict }: { dict: Dict }) {
   return (
     <section className="px-gutter pt-[75px]">
-      <div className="relative h-[calc(77svh-75px)] overflow-hidden bg-ink md:h-[calc(100svh-75px-var(--spacing-gutter))]">
+      <div className="relative h-[calc(100svh-75px-var(--spacing-gutter))] overflow-hidden bg-ink">
         <LazyVideo eager start={18} src="/videos/compressed/hero.mp4" poster="/images/home/hero-video-poster.jpg" />
         <div aria-hidden className="absolute inset-x-0 top-0 z-[2] h-32 bg-gradient-to-b from-[rgb(30_22_16/0.45)] to-transparent" />
         <div className="absolute inset-x-0 top-0 z-[2] flex items-start justify-between p-[max(1.25rem,2.5vw)] text-label uppercase text-on-photo [text-shadow:0_1px_10px_rgb(30_22_16/0.55)]">

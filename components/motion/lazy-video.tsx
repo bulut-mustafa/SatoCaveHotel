@@ -7,6 +7,10 @@ import { cn } from "@/lib/utils"
  * Muted looping background video. Loads only near the viewport, pauses off screen.
  * With reduced motion it stays on the poster.
  */
+// iOS Low Power Mode blocks autoplay; a tap is allowed to start it.
+const play = (v: HTMLVideoElement) =>
+  v.play().catch(() => document.addEventListener("touchend", () => v.play().catch(() => {}), { once: true }))
+
 export function LazyVideo({ src, poster, className, eager = false, paused = false, start = 0 }: { src: string; poster: string; className?: string; eager?: boolean; paused?: boolean; start?: number }) {
   const ref = useRef<HTMLVideoElement>(null)
   const pausedRef = useRef(paused)
@@ -17,7 +21,7 @@ export function LazyVideo({ src, poster, className, eager = false, paused = fals
     const v = ref.current
     if (!v?.src) return
     if (paused) v.pause()
-    else v.play().catch(() => {})
+    else play(v)
   }, [paused])
 
   useEffect(() => {
@@ -30,7 +34,7 @@ export function LazyVideo({ src, poster, className, eager = false, paused = fals
             v.src = src
             if (start) v.addEventListener("loadedmetadata", () => (v.currentTime = start), { once: true }) // first play only; loop restarts at 0
           }
-          if (!pausedRef.current) v.play().catch(() => {})
+          if (!pausedRef.current) play(v)
         } else v.pause()
       },
       { rootMargin: "200px 0px" },
@@ -42,7 +46,9 @@ export function LazyVideo({ src, poster, className, eager = false, paused = fals
   return (
     <video
       ref={ref}
-      poster={poster}
+      // Poster as a CSS background: iOS Safari letterboxes the poster attribute instead of covering the box.
+      style={{ backgroundImage: `url(${poster})`, backgroundSize: "cover", backgroundPosition: "center" }}
+      autoPlay
       muted
       loop
       playsInline

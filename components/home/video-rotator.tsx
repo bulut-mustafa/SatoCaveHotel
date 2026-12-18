@@ -35,7 +35,7 @@ export function VideoRotator({ clips }: { clips: Clip[] }) {
       return
     }
     if (!v.getAttribute("src")) v.src = clips[active].src
-    v.play().catch(() => {})
+    v.play().catch(() => document.addEventListener("touchend", () => v.play().catch(() => {}), { once: true })) // iOS Low Power Mode: a tap starts it
     const next = refs.current[(active + 1) % clips.length]
     if (next && next !== v && !next.getAttribute("src")) {
       next.preload = "auto"
@@ -76,7 +76,7 @@ export function VideoRotator({ clips }: { clips: Clip[] }) {
           ref={(el) => {
             refs.current[i] = el
           }}
-          poster={c.poster}
+          style={{ backgroundImage: `url(${c.poster})`, backgroundSize: "cover", backgroundPosition: "center", transitionDuration: `${FADE_S}s` }}
           muted
           loop={clips.length < 2}
           playsInline
@@ -87,7 +87,6 @@ export function VideoRotator({ clips }: { clips: Clip[] }) {
             if (i === active && v.duration && v.duration - v.currentTime < FADE_S) handOver(i)
           }}
           onEnded={() => i === active && handOver(i)}
-          style={{ transitionDuration: `${FADE_S}s` }}
           className={cn(
             "absolute inset-0 h-full w-full object-cover transition-opacity ease-[var(--ease-inout-power3)]",
             i === active ? "z-[1] opacity-100" : "z-0 opacity-0",

@@ -222,3 +222,6 @@ html[data-intro-pending]:not([data-intro]) { overflow: hidden; animation: intro-
 html[data-intro-pending]:not([data-intro]) .intro { animation: intro-hide 0s 7s forwards; }
 @keyframes intro-unlock { to { overflow: auto; } }
 @keyframes intro-hide { to { visibility: hidden; } }
+
+/* iOS shows a big play button when it blocks autoplay; the background videos start on tap instead. */
+video::-webkit-media-controls-start-playback-button { display: none !important; }
