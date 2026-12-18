@@ -78,6 +78,7 @@ export function VideoRotator({ clips }: { clips: Clip[] }) {
           }}
           poster={c.poster}
           muted
+          loop={clips.length < 2}
           playsInline
           preload="none"
           aria-hidden

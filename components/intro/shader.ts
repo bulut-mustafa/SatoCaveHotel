@@ -1,6 +1,6 @@
 // Intro paper-and-water shader (WebGL1). Our own take on the Casa Tori loader idea:
 // ripples from drops, faint ink clouds at the edges, soft light on the water, paper grain,
-// and an exit where the paper dissolves outward from the center.
+// a soft cave-wall relief (hollows, a few pits) under the light, and an exit where the paper dissolves outward from the center.
 
 export const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`
 
@@ -35,6 +35,13 @@ float height(vec2 px){
   return h;
 }
 
+float fbm3(vec2 p){ float v=0., a=.5; for(int i=0;i<3;i++){ v+=a*noise(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return v; }
+// Soft stone relief: broad hollows plus sparse small pits.
+float rock(vec2 p){
+  float pit=smoothstep(.62,.92,noise(p*30.)*.55+noise(p*71.+7.)*.45);
+  return fbm3(p*2.4)-pit*.1;
+}
+
 void main(){
   vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
   vec2 uv=px/uRes.y;
@@ -51,6 +58,9 @@ void main(){
 
   vec3 n=normalize(vec3(-g*26.,1.));
   col+=(dot(n,normalize(vec3(-.5,-.7,.6)))-.57)*.09;
+  float e=1.5/uRes.y, r0=rock(uv+g*.02);
+  vec2 rg=vec2(rock(uv+g*.02+vec2(e,0.))-r0, rock(uv+g*.02+vec2(0.,e))-r0)/e;
+  col+=(dot(normalize(vec3(-rg*.03-g*26.,1.)),normalize(vec3(-.45,-.6,.65)))-.65)*.1; // soft stone relief
   col+=(hash(floor(px*.8))-.5)*.02;
 
   float alpha=1.;
